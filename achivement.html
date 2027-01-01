@@ -3,28 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Outrage Esport | Career Journey & Achievements (2025-2026)</title>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-deep: #121212;
-            --accent-k9: #ff334b;
-            --accent-divine: #00ffcc;
-            --accent-outrage: #ff9900;
-            --text-main: #ffffff;
-            --text-muted: rgba(255, 255, 255, 0.85);
-        }
+    <title>Omega, NinjaBoi, Slug &amp; Knight — Unknown Facts | Outrage Esport</title>
 
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             min-height: 100%;
             overflow-x: hidden;
@@ -32,9 +24,68 @@
 
         body {
             font-family: Arial, sans-serif;
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            line-height: 1.6;
+            background-color: #08080c;
+            color: #ffffff;
+        }
+
+        /* =========================
+           HOMEPAGE BACKGROUND
+        ========================== */
+        .homepage {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            background-image: url("background.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        @media (max-width: 768px) {
+            .homepage {
+                background-image: url("background-mobile.png");
+                background-size: cover;
+                background-position: center;
+            }
+        }
+
+        /* =========================
+           DARK OVERLAY
+        ========================== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 12, 0.72);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* =========================
+           LOGO
+        ========================== */
+        .logo-container {
+            position: relative;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: min(130px, 35vw);
+            max-width: 130px;
+            height: auto;
+            filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.5));
         }
 
         /* =========================
@@ -160,7 +211,7 @@
 
         .nav-menu a:last-child { border-bottom: none; }
 
-        .nav-menu a:hover, .nav-menu a.active {
+        .nav-menu a:hover {
             padding-left: 17px;
             background: rgba(255,48,48,.13);
             color: #fff;
@@ -181,7 +232,7 @@
             color: white;
             font-size: 13px;
             font-weight: 600;
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
             backdrop-filter: blur(12px);
@@ -205,612 +256,1825 @@
         }
 
         /* =========================
-           PAGE BACKGROUND & CONTAINER STYLE
+           PLAYER SWITCHER TABS
         ========================== */
-        .achievements-page {
+        .player-tabs {
             position: relative;
-            width: 100%;
-            min-height: 100vh;
-            background-image: url("background.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 60px 20px;
+            z-index: 10;
+            width: min(960px, calc(100vw - 40px));
+            margin: 0 auto 18px auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
         }
 
-        @media (max-width: 768px) {
-            .achievements-page {
-                background-image: url("background-mobile.png");
+        @media (max-width: 900px) {
+            .player-tabs {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        .overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            z-index: 1;
-        }
-
-        .content-container {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 900px;
-            background: rgba(255, 255, 255, 0.10);
-            backdrop-filter: blur(24px) saturate(150%);
-            -webkit-backdrop-filter: blur(24px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.20);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
-            text-align: center;
-        }
-
-        /* Headings & Text */
-        h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-            color: #ffffff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
-            text-transform: uppercase;
-        }
-
-        .tagline {
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #ffdf7e;
-            margin-bottom: 24px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-        }
-
-        p {
-            font-size: 15px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        /* Era Filter Tabs */
-        .team-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
+        @media (max-width: 540px) {
+            .player-tabs {
+                grid-template-columns: 1fr;
+            }
         }
 
         .tab-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-family: Arial, sans-serif;
-            font-weight: 600;
+            padding: 14px 14px;
+            background: rgba(14, 14, 20, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 11px;
+            color: rgba(255, 255, 255, 0.75);
             font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
             cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .tab-btn:hover, .tab-btn.active {
-            transform: scale(1.05);
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .tab-btn[data-team="k9"].active { border-color: var(--accent-k9); box-shadow: 0 0 12px rgba(255, 51, 75, 0.4); }
-        .tab-btn[data-team="divine"].active { border-color: var(--accent-divine); box-shadow: 0 0 12px rgba(0, 255, 204, 0.4); }
-        .tab-btn[data-team="outrage"].active { border-color: var(--accent-outrage); box-shadow: 0 0 12px rgba(255, 153, 0, 0.4); }
-
-        /* Services/MVP Style Box */
-        .services-box {
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 30px;
-            text-align: left;
-        }
-
-        .services-box h3 {
-            font-size: 15px;
-            margin-bottom: 15px;
-            color: #ffffff;
+            transition: all 0.2s ease;
             text-align: center;
+        }
+
+        .tab-btn:hover {
+            border-color: rgba(255, 48, 48, 0.5);
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 48, 48, 0.18);
+            border-color: #ff3030;
+            color: #ffffff;
+            box-shadow: 0 6px 24px rgba(255, 48, 48, 0.22);
+        }
+
+        /* Special VIP Captain Tab Accent for Omega */
+        .tab-btn.captain-tab {
+            border-color: rgba(255, 193, 7, 0.45);
+            background: linear-gradient(145deg, rgba(255, 193, 7, 0.1), rgba(14, 14, 20, 0.78));
+        }
+
+        .tab-btn.captain-tab:hover {
+            border-color: rgba(255, 193, 7, 0.85);
+        }
+
+        .tab-btn.captain-tab.active {
+            background: linear-gradient(145deg, rgba(255, 193, 7, 0.22), rgba(255, 48, 48, 0.22));
+            border-color: #ffc107;
+            box-shadow: 0 6px 26px rgba(255, 193, 7, 0.24);
+        }
+
+        .tab-btn.captain-tab span {
+            color: #ffd54f;
+        }
+
+        .tab-btn span {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 3px;
+            letter-spacing: 0.4px;
+            text-transform: none;
+        }
+
+        .tab-btn.active span {
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        /* =========================
+           PLAYER DOSSIER & UNKNOWN FACTS
+        ========================== */
+        .dossier-wrapper {
+            position: relative;
+            z-index: 10;
+            width: min(960px, calc(100vw - 40px));
+            margin: 0 auto 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .player-profile {
+            display: none;
+            flex-direction: column;
+            gap: 22px;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .player-profile.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(14, 14, 20, 0.72);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Hero Header */
+        .player-hero {
+            border-left: 4px solid #ff3030;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Captain / Owner Highlight Card for Omega */
+        .captain-hero {
+            border-left: 4px solid #ffc107;
+            border-top: 1px solid rgba(255, 193, 7, 0.35);
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.08) 0%, rgba(255, 48, 48, 0.08) 45%, rgba(14, 14, 20, 0.82) 100%);
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.58), 0 0 28px rgba(255, 193, 7, 0.12);
+        }
+
+        .player-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ff3030;
+            background: rgba(255, 48, 48, 0.14);
+            border: 1px solid rgba(255, 48, 48, 0.35);
+            border-radius: 6px;
+        }
+
+        .captain-tag {
+            color: #ffd54f;
+            background: rgba(255, 193, 7, 0.16);
+            border: 1px solid rgba(255, 193, 7, 0.45);
+        }
+
+        .player-hero h1 {
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 800;
             letter-spacing: 0.5px;
+            line-height: 1.15;
+        }
+
+        .player-hero h1 span {
+            color: #ff3030;
+        }
+
+        .captain-hero h1 span {
+            color: #ffc107;
+            text-shadow: 0 0 18px rgba(255, 193, 7, 0.35);
+        }
+
+        .player-bio {
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        /* Quick Key Metrics Strip for Omega */
+        .captain-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .captain-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .metric-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 193, 7, 0.25);
+            border-radius: 9px;
+            padding: 10px 12px;
+        }
+
+        .metric-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffd54f;
+            line-height: 1.2;
+        }
+
+        .metric-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 2px;
+        }
+
+        .team-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .team-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .team-pill.active-team {
+            background: rgba(255, 48, 48, 0.2);
+            border-color: #ff3030;
+            color: #ffffff;
+        }
+
+        .team-pill.captain-team {
+            background: rgba(255, 193, 7, 0.2);
+            border-color: #ffc107;
+            color: #fff8e1;
+        }
+
+        /* Section Titles */
+        .section-heading {
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background: #ff3030;
+            border-radius: 2px;
+        }
+
+        .section-heading.gold-heading::before {
+            background: #ffc107;
+        }
+
+        /* Unknown Facts Grid */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+        }
+
+        .fact-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 18px;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .fact-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 48, 48, 0.55);
+            background: rgba(255, 48, 48, 0.06);
+        }
+
+        .fact-item.gold-fact:hover {
+            border-color: rgba(255, 193, 7, 0.65);
+            background: rgba(255, 193, 7, 0.07);
+        }
+
+        .fact-number {
+            font-size: 11px;
+            font-weight: 800;
+            color: #ff3030;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
             text-transform: uppercase;
         }
 
-        .mvp-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
+        .gold-fact .fact-number {
+            color: #ffd54f;
         }
 
-        .mvp-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 12px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .mvp-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #222;
-            border: 2px solid #ffd700;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-
-        .mvp-info h4 {
+        .fact-title {
             font-size: 15px;
-            color: #fff;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .fact-desc {
+            font-size: 13px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        /* LAN & Awards Breakdown Grid */
+        .stats-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-highlight {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-big {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ff3030;
+        }
+
+        .stat-big.gold-stat {
+            color: #ffc107;
+        }
+
+        .stat-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.4;
+        }
+
+        .year-list, .award-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .year-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 7px;
+            border-left: 2px solid rgba(255, 48, 48, 0.7);
+        }
+
+        .year-list.gold-list li {
+            border-left-color: #ffc107;
+        }
+
+        .year-list li span:last-child {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .award-list li {
+            font-size: 13px;
+            line-height: 1.5;
+            padding: 11px 13px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .award-event {
+            display: block;
+            font-weight: 700;
+            color: #ffffff;
             margin-bottom: 2px;
         }
 
-        .mvp-info .badge {
-            display: inline-block;
-            background: rgba(255, 215, 0, 0.2);
-            color: #ffd700;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-
-        .mvp-info p {
+        .award-badge {
+            color: #38d39f;
+            font-weight: 600;
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.7);
-            margin: 0;
         }
 
-        /* Achievements Timeline Grid */
-        .timeline-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-            margin-bottom: 30px;
+        .award-badge.gold-badge {
+            color: #ffd54f;
+        }
+
+        /* Major Event Breakdown Table */
+        .event-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .event-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        .event-table th {
             text-align: left;
+            padding: 10px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        .achievement-card {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+        .event-table th.align-right,
+        .event-table td.align-right {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
         }
 
-        .achievement-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.4);
+        .event-table td {
+            padding: 10px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.88);
         }
 
-        .card-img-container {
-            width: 100%;
-            height: 140px;
-            background: #111;
-            position: relative;
-            overflow: hidden;
+        .event-table tr:last-child td {
+            border-bottom: none;
         }
 
-        .card-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .event-table tr:hover td {
+            background: rgba(255, 48, 48, 0.07);
         }
 
-        .rank-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 4px 10px;
-            border-radius: 12px;
+        .fpm-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 11.5px;
+            background: rgba(56, 211, 159, 0.14);
+            color: #38d39f;
+            border: 1px solid rgba(56, 211, 159, 0.3);
+        }
+
+        .rank-pill {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
             font-weight: 800;
             font-size: 11px;
-            text-transform: uppercase;
-            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
         }
 
-        .rank-1 { background: #ffd700; color: #000; }
-        .rank-2 { background: #e2e8f0; color: #000; }
-        .rank-3 { background: #cd7f32; color: #fff; }
-        .rank-other { background: rgba(0,0,0,0.8); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-
-        .card-content {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
+        .rank-pill.champ {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffd54f;
+            border-color: rgba(255, 193, 7, 0.5);
         }
 
-        .team-tag {
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
+        .rank-pill.runner {
+            background: rgba(56, 211, 159, 0.16);
+            color: #38d39f;
+            border-color: rgba(56, 211, 159, 0.4);
         }
 
-        .tag-k9 { color: var(--accent-k9); }
-        .tag-divine { color: var(--accent-divine); }
-        .tag-outrage { color: var(--accent-outrage); }
-
-        .tournament-title {
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1.3;
-            color: white;
-            margin-bottom: 10px;
-        }
-
-        .tournament-meta {
+        .table-summary-note {
+            margin-top: 12px;
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.74);
+            line-height: 1.5;
+        }
+
+        /* =========================
+           SITE FOOTER STYLING
+        ========================== */
+        .site-footer {
+            position: relative;
+            width: 100%;
+            z-index: 10;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 10px;
+            padding: 14px 24px;
+            background: rgba(10, 10, 15, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 12px;
         }
 
-        /* Back Button Style */
-        .back-btn {
-            display: inline-block;
-            padding: 10px 24px;
-            background: white;
-            color: black;
+        .footer-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo {
+            width: 28px;
+            height: auto;
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
             font-weight: 600;
-            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff3030;
+        }
+
+        .ig-broadcast-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+            color: white !important;
+            padding: 6px 12px;
             border-radius: 999px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.30);
-            transition: transform 0.2s ease, background 0.2s ease;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(221, 42, 123, 0.3);
+            transition: transform 0.2s ease, opacity 0.2s ease !important;
         }
 
-        .back-btn:hover {
-            transform: scale(1.05);
-            background: rgba(255, 255, 255, 0.9);
+        .ig-broadcast-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
         }
 
-        /* Responsive */
+        .ig-broadcast-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .footer-copy {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 11px;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================== */
         @media (max-width: 768px) {
-            .clock { display: none; }
-            .menu-container { left: 15px; top: 20px; }
-            .live-viewers { top: 15px; right: 15px; padding: 8px 11px; font-size: 11px; }
-            .content-container { padding: 20px 15px; }
-            .timeline-grid { grid-template-columns: 100%; }
+            .clock {
+                display: none;
+            }
+
+            .menu-container {
+                left: 15px;
+                top: 20px;
+            }
+
+            .menu-toggle {
+                width: 42px;
+                height: 42px;
+            }
+
+            .nav-menu {
+                width: 165px;
+                top: 49px;
+            }
+
+            .logo-container {
+                top: 12px;
+                margin-bottom: 14px;
+            }
+
+            .logo {
+                width: min(115px, 35vw);
+                max-width: 115px;
+            }
+
+            .live-viewers {
+                top: 15px;
+                right: 15px;
+                padding: 8px 11px;
+                font-size: 11px;
+            }
+
+            .glass-card {
+                padding: 18px;
+            }
+
+            .site-footer {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 15px;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- TOP LEFT CLOCK -->
-    <div class="clock" id="clock" aria-label="Current time"></div>
+    <main class="homepage">
 
-    <!-- TOP LEFT 3-LINE MENU BAR -->
-    <div class="menu-container">
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        <nav class="nav-menu" id="navMenu">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="achivement.html" class="active">Achievements</a>
-            <a href="Unknown Facts.html">Unknown Facts</a>
-            <a href="player.html">Players</a>
-            <a href="Review.html">Review</a>
-        </nav>
-    </div>
+        <div>
+            <!-- DARK OVERLAY -->
+            <div class="overlay"></div>
 
-    <!-- LIVE VIEWER COUNTER -->
-    <div class="live-viewers" id="liveViewers">
-        <span class="live-dot"></span>
-        <span id="viewerCount">45</span> watching now
-    </div>
+            <!-- TOP LEFT CLOCK -->
+            <div class="clock" id="clock" aria-label="Current time"></div>
 
-    <main class="achievements-page">
-        <div class="overlay"></div>
-
-        <div class="content-container">
-            <h1>Career Odyssey &amp; Achievements</h1>
-            <div class="tagline">🔥 CHAMPIONSHIP LEGACY (2025-2026) 🔥</div>
-            
-            <p>Explore the complete tournament journey and trophy collection across K9 Esport, Divine Gaming, and Outrage Esport.</p>
-
-            <!-- Era Filter Tabs -->
-            <div class="team-tabs">
-                <button class="tab-btn active" data-team="all">All Eras</button>
-                <button class="tab-btn" data-team="k9">K9 Esport</button>
-                <button class="tab-btn" data-team="divine">Divine Gaming</button>
-                <button class="tab-btn" data-team="outrage">Outrage Esport</button>
+            <!-- TOP LEFT 3-LINE MENU BAR -->
+            <div class="menu-container">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="achivement.html">Achievements</a>
+                    <a href="player.html">Players</a>
+                    <a href="Review.html">Review</a>
+                </nav>
             </div>
 
-            <!-- Official MVP Honors Box -->
-            <div class="services-box">
-                <h3>Official MVP Honors</h3>
-                <div class="mvp-grid">
-                    <div class="mvp-card">
-                        <img src="ninjaboi1.png" alt="Ninjaboi" class="mvp-avatar" onerror="this.src='https://via.placeholder.com/50?text=MVP'">
-                        <div class="mvp-info">
-                            <h4>Ninjaboi</h4>
-                            <span class="badge">2x Official MVP</span>
-                            <p>BGIS 2024 &amp; BMSD 2025</p>
-                        </div>
-                    </div>
-                    <div class="mvp-card">
-                        <img src="slug.png" alt="Slug" class="mvp-avatar" onerror="this.src='https://via.placeholder.com/50?text=MVP'">
-                        <div class="mvp-info">
-                            <h4>Slug</h4>
-                            <span class="badge">Tournament MVP</span>
-                            <p>BMPS 2026 Champion Run</p>
-                        </div>
-                    </div>
-                </div>
+            <!-- LIVE VIEWER COUNTER -->
+            <div class="live-viewers" id="liveViewers">
+                <span class="live-dot"></span>
+                <span id="viewerCount">45</span> watching now
             </div>
 
-            <!-- Achievements Grid -->
-            <div class="services-box" style="padding: 15px;">
-                <h3>Tournament Standings</h3>
-                <div class="timeline-grid" id="timelineGrid">
-
-                    <!-- K9 Esport Items -->
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="esl6.jpg" alt="ESL Snapdragon" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkJsBqptom0Yyxgrlc2BCZUA8JrMgWUecTfCgA_-UF60zYJPB8xT6UtzBV&s=10'">
-                            <span class="rank-badge rank-2">#2 Runner-Up</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">ESL Snapdragon Pro Series S6</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2025 Season</span>
-                                <span>Podium Finish</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="iqoo.jpg" alt="iQOO BG Series" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-XtrzXS39liHFjCG80WxybaZ5d3k6jtU_TbCIw9Vbdg&s=10'">
-                            <span class="rank-badge rank-3">#3 Podium</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">iQOO Battlegrounds Series</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2025 Season</span>
-                                <span>Top Tier</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="bgms4.jpg" alt="BGMS S4" onerror="this.src='https://images.sigma.world/K9-Esports-BGMS-Season-4-trophy-Image-source-NODWIN-Gaming.jpg'">
-                            <span class="rank-badge rank-1">#1 Champion</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">BGMI Masters Series S4</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2025 Season</span>
-                                <span>Grand Champions</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="bmsd2025.jpg" alt="BMSD 2025" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6_yzx8UKmA-QcfGSy3FliTUAjY-IAVIa_1BDh_Kdkp9JXywIG9sAiQ-c&s=10'">
-                            <span class="rank-badge rank-2">#2 Runner-Up</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">BGMI Showdown 2025</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2025 Season</span>
-                                <span>Ninjaboi MVP Run</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="bmps2025.jpg" alt="BMPS 2025" onerror="this.src='https://forumstatic.oneplusmobile.com/opforum-gl/upload/image/front/thread/20250912/9722434402408627881/1947751602748129280/1947751602748129280.png'">
-                            <span class="rank-badge rank-other">#8 Finish</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">BMPS 2025 Finals</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2025 Season</span>
-                                <span>National Finalist</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="intlcup.jpg" alt="International Cup" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmJP9X6yraeGeMaxf1tLYSM5T7LAmxT2o_P5jgaj45LhPZWqU3fJXCYAtI&s=10'">
-                            <span class="rank-badge rank-other">#8 Standings</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">BGMI International Cup</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2025 Season</span>
-                                <span>Global Stage</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Divine Gaming Item -->
-                    <div class="achievement-card" data-team="divine">
-                        <div class="card-img-container">
-                            <img src="divine_bmps2026.jpg" alt="BMPS 2026 Divine" onerror="this.src='https://static.toiimg.com/thumb/imgsize-1373454,msid-131878762,width-375,resizemode-4/131878762.jpg'">
-                            <span class="rank-badge rank-2">#2 Runner-Up</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-divine">Divine Gaming</div>
-                                <h4 class="tournament-title">BMPS 2026 Stint</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2026 Season</span>
-                                <span>Slug MVP Award</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- K9 Esport Items (Current) -->
-                    <div class="achievement-card" data-team="k9">
-                        <div class="card-img-container">
-                            <img src="bgis2026.jpg" alt="BGIS 2026" onerror="this.src='https://th-i.thgim.com/public/news/national/karnataka/tvgtyt/article70807015.ece/alternates/FREE_1200/1H2A2927.JPG'">
-                            <span class="rank-badge rank-other">#6 Finish</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-k9">K9 Esport</div>
-                                <h4 class="tournament-title">BGIS 2026 Finals</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2026 Season</span>
-                                <span>National Finalist</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Outrage Esport Items -->
-                    <div class="achievement-card" data-team="outrage">
-                        <div class="card-img-container">
-                            <img src="outrage_bmps2026.jpg" alt="BMPS 2026 Outrage" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-Do317WXnakrbhAg-Jaf8x3Iqv2lxcyYFMtlQTJu8pw&s=10'">
-                            <span class="rank-badge rank-other">#14</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-outrage">Outrage Esport</div>
-                                <h4 class="tournament-title">BGMS Season 5</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2026 Season</span>
-                                <span>Not The Result We Wanted</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- NEW BOX 1: BMSD 2026 (Replace image src and #RANK) -->
-                    <div class="achievement-card" data-team="outrage">
-                        <div class="card-img-container">
-                            <img src="bmsd2026.jpg" alt="BMSD 2026" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS1dO5fn5EsW6CcXlY8DRM8ukOqzQvcZpd2OPQchVJMw&s=10'">
-                            <span class="rank-badge rank-other">#6</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-outrage">Outrage Esport</div>
-                                <h4 class="tournament-title">BGMI Showdown 2026 (BMSD)</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2026 Season</span>
-                                <span>PMGC Global Slot Qualifier</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- NEW BOX 2: BMIC 2026 (Replace image src and #RANK) -->
-                    <div class="achievement-card" data-team="outrage">
-                        <div class="card-img-container">
-                            <img src="bmic2026.jpg" alt="BMIC 2026" onerror="this.src='https://www.talkesport.com/wp-content/uploads/Outrage-BMIC-2026-1068x601.webp'">
-                            <span class="rank-badge rank-other">#5</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-outrage">Outrage Esport</div>
-                                <h4 class="tournament-title">BGMI International Cup 2026 (BMIC)</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2026 Season</span>
-                                <span>PMGC Global Slot Qualifier</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- NEW BOX 3: CEGC 2026 -->
-                    <div class="achievement-card" data-team="outrage">
-                        <div class="card-img-container">
-                            <img src="https://instagram.famd5-2.fna.fbcdn.net/v/t51.82787-15/958216179_18105958970478111_6682609699685904680_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MTIyMDk2MDgzNzA0MDcyNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ08ifQ%3D%3D&_nc_ohc=qdJGzempi9MQ7kNvwEasYB1&_nc_oc=AdpvCFcrMPfm9RQNuGl7Zww-cdQNoM5CkEu3NwotF5dSE5u32QPKa9GxS28z44-8W_VG5uoY_cJn9x10YRXt_KyI&_nc_zt=23&_nc_ht=instagram.famd5-2.fna&_nc_gid=MRifqW4hnKV5h7ZvTEZfYA&_nc_ss=7b7a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQZEKuVBWKUuotkdyhivmfF6sSB4NHft-k6A4CV8biXgbA&oe=6B3D1173" alt="CEGC 2026" onerror="this.src='https://via.placeholder.com/400x200?text=CEGC+2026'">
-                            <span class="rank-badge rank-2">#2 Runner-Up</span>
-                        </div>
-                        <div class="card-content">
-                            <div>
-                                <div class="team-tag tag-outrage">Outrage Esport</div>
-                                <h4 class="tournament-title">CEGC 2026</h4>
-                            </div>
-                            <div class="tournament-meta">
-                                <span>2026 Season</span>
-                                <span>Podium Finish</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <!-- CENTER LOGO -->
+            <div class="logo-container">
+                <img
+                    src="logo.png"
+                    alt="Outrage Esport"
+                    width="930"
+                    height="627"
+                    class="logo"
+                >
             </div>
-
-            <a href="index.html" class="back-btn">Back to Home</a>
         </div>
+
+        <!-- PLAYER TABS (OMEGA FEATURED FIRST AS CAPTAIN & OWNER) -->
+        <div class="player-tabs">
+            <button type="button" class="tab-btn captain-tab active" data-target="omega">
+                Sahil "Omega" Jakhar
+                <span>IGL &bull; Captain &amp; Owner</span>
+            </button>
+            <button type="button" class="tab-btn" data-target="ninjaboi">
+                Tanjot "NinjaBoi" Singh
+                <span>Assaulter &bull; #4 All-Time LAN</span>
+            </button>
+            <button type="button" class="tab-btn" data-target="slug">
+                Raghuraj "Slug" Singh
+                <span>Assaulter &bull; #14 All-Time LAN</span>
+            </button>
+            <button type="button" class="tab-btn" data-target="knight">
+                Tanmay "Knight" Sipahiya
+                <span>Assaulter &bull; CEGC 2026 MVP</span>
+            </button>
+        </div>
+
+        <!-- =========================
+             PLAYER DOSSIER CONTENT
+        ========================== -->
+        <section class="dossier-wrapper">
+
+            <!-- ==========================================
+                 PROFILE 1: OMEGA (CAPTAIN & OWNER)
+            =========================================== -->
+            <div class="player-profile active" id="omega">
+
+                <!-- HERO CARD -->
+                <div class="glass-card player-hero captain-hero">
+                    <span class="player-tag captain-tag">IGL &bull; Team Captain &amp; Owner &bull; The Mastermind</span>
+                    <h1>Sahil <span>"Omega"</span> Jakhar</h1>
+                    <p class="player-bio">
+                        The tactical backbone, In-Game Leader (IGL), and Owner of Team Outrage. Born February 24, 2000, Omega is widely regarded as one of the sharpest macro minds and most resilient captains in Indian esports history—having led two completely different generations of rosters (Team SouL and K9 Esports) to official Tier-1 BGMI national championships while representing India on the global stage. Through the end of 2026, Omega has accumulated 302 tracked tournament appearances and over $111,086 in recorded career earnings ($22,020 in 2026 alone).
+                    </p>
+
+                    <div class="captain-metrics">
+                        <div class="metric-box">
+                            <div class="metric-val">1x Official / 1x BGMS</div>
+                            <div class="metric-lbl">National Major Champion</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-val">$111,086</div>
+                            <div class="metric-lbl">Tracked Career Earnings</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-val">2019–2026</div>
+                            <div class="metric-lbl">7+ Years Tier-1 IGL</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-val">Player + Owner</div>
+                            <div class="metric-lbl">Team Outrage Founder</div>
+                        </div>
+                    </div>
+
+                    <div class="team-pills">
+                        <span class="team-pill">Maximus Alpha (2019)</span>
+                        <span class="team-pill">Team 8Bit (2020)</span>
+                        <span class="team-pill">Chemin Esports (2021–2022)</span>
+                        <span class="team-pill">Team SouL (2022–2023)</span>
+                        <span class="team-pill">Carnival Gaming (2024)</span>
+                        <span class="team-pill">WSB Gaming (2024)</span>
+                        <span class="team-pill">K9 Esports (2024–2026)</span>
+                        <span class="team-pill">Divine Gaming (2026)</span>
+                        <span class="team-pill captain-team">Team Outrage — Captain &amp; Owner (Present)</span>
+                    </div>
+                </div>
+
+                <!-- UNKNOWN FACTS SECTION -->
+                <div class="glass-card">
+                    <h2 class="section-heading gold-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <div class="facts-grid">
+
+                        <div class="fact-item gold-fact">
+                            <div class="fact-number">Fact 01 &bull; Army Family Roots</div>
+                            <div class="fact-title">Frequent Childhood Relocations Shaped His IGL Comms</div>
+                            <p class="fact-desc">
+                                Growing up in an army-connected family, Omega frequently moved across cities during his childhood. Constantly adapting to new schools and friend circles built the calm communication, adaptability, and leadership instincts that define his late-zone shot-calling today.
+                            </p>
+                        </div>
+
+                        <div class="fact-item gold-fact">
+                            <div class="fact-number">Fact 02 &bull; Dual Role Pioneer</div>
+                            <div class="fact-title">Both Active IGL and Owner of Team Outrage</div>
+                            <p class="fact-desc">
+                                When Team Outrage launched on August 3, 2026, Omega didn't just step in as the squad's In-Game Leader—he officially took charge as the <strong>Owner and Team Captain</strong>, building a player-first home for NinjaBoi, Slug, Knight, JDGamingYT, Manager Ravan, and Coach Amit.
+                            </p>
+                        </div>
+
+                        <div class="fact-item gold-fact">
+                            <div class="fact-number">Fact 03 &bull; Multi-Era Champion IGL</div>
+                            <div class="fact-title">Won Major Titles 3+ Years Apart With Different Squads</div>
+                            <p class="fact-desc">
+                                Very few Indian IGLs have conquered multiple eras of BGMI. Omega captained <strong>Team SouL</strong> to the BMPS Season 1 trophy in June 2022, then rebuilt from scratch to captain <strong>K9 Esports</strong> to the BGMI Masters Series (BGMS) Season 4 championship in September 2025.
+                            </p>
+                        </div>
+
+                        <div class="fact-item gold-fact">
+                            <div class="fact-number">Fact 04 &bull; Grassroots Architect</div>
+                            <div class="fact-title">Built His Own Squad From Scratch in 2019</div>
+                            <p class="fact-desc">
+                                After failing to qualify in his very first tournament, Omega realized raw aim alone wasn't enough without structure. He founded <strong>Team Maximus Alpha</strong> from the ground up and shocked the circuit by reaching #7 in the PUBG Mobile India Series (PMIS) 2019 Grand Finals.
+                            </p>
+                        </div>
+
+                        <div class="fact-item gold-fact">
+                            <div class="fact-number">Fact 05 &bull; The "Team Omega" Legacy</div>
+                            <div class="fact-title">His Unsponsored Banner Became a Launchpad</div>
+                            <p class="fact-desc">
+                                Before signing with major organizations—and again during roster transitions in 2024—Omega competed under his self-titled <strong>Team Omega</strong> banner, even capturing 1st place at <em>The World Of Battle: Winter Invitational (2024)</em> while unsponsored.
+                            </p>
+                        </div>
+
+                        <div class="fact-item gold-fact">
+                            <div class="fact-number">Fact 06 &bull; Unrivaled Longevity</div>
+                            <div class="fact-title">Defied Every "Era Over" Narrative Since 2019</div>
+                            <p class="fact-desc">
+                                Across the 2020 game ban, roster splits at Team SouL and Carnival Gaming, and multiple resets, Omega reached the Grand Finals of every major 2026 Indian LAN circuit—closing the year with runner-up finishes at both <strong>BMPS 2026</strong> and <strong>CEGC 2026</strong> (leading going into Match 18).
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TOP A-TIER TOURNAMENT ACHIEVEMENTS & LEADERSHIP LEGACY -->
+                <div class="stats-split">
+
+                    <!-- TOP A-TIER & S-TIER TOURNAMENT ACHIEVEMENTS TABLE -->
+                    <div class="glass-card">
+                        <h2 class="section-heading gold-heading">Top A-Tier &amp; Global Achievements</h2>
+                        <div class="event-table-wrap">
+                            <table class="event-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tournament</th>
+                                        <th>Team</th>
+                                        <th class="align-right">Finish</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>BGMI Masters Series (BGMS) S4 (2025)</td>
+                                        <td>K9 Esports</td>
+                                        <td class="align-right"><span class="rank-pill champ">1st (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI Pro Series (BMPS) Season 1 (2022)</td>
+                                        <td>Team SouL</td>
+                                        <td class="align-right"><span class="rank-pill champ">1st (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Chennai Esports Global Championship 2026</td>
+                                        <td>Team Outrage</td>
+                                        <td class="align-right"><span class="rank-pill runner">2nd (B-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI Pro Series (BMPS) 2026</td>
+                                        <td>Divine Gaming</td>
+                                        <td class="align-right"><span class="rank-pill runner">2nd (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI Showdown (BMSD) 2025</td>
+                                        <td>K9 Esports</td>
+                                        <td class="align-right"><span class="rank-pill runner">2nd (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>ESL Snapdragon Pro Series S6 (2025)</td>
+                                        <td>K9 Esports</td>
+                                        <td class="align-right"><span class="rank-pill runner">2nd (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Skyesports Champions Series (2023)</td>
+                                        <td>Team SouL</td>
+                                        <td class="align-right"><span class="rank-pill runner">2nd (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>iQOO Battlegrounds Series (2025)</td>
+                                        <td>K9 Esports</td>
+                                        <td class="align-right"><span class="rank-pill runner">3rd (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI International Cup (BMIC) 2026</td>
+                                        <td>Team Outrage</td>
+                                        <td class="align-right"><span class="rank-pill">5th (A-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>PUBG Mobile World Invitational 2022</td>
+                                        <td>Team SouL</td>
+                                        <td class="align-right"><span class="rank-pill">11th (S-Tier)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="table-summary-note">
+                            <strong>Consistent Contender:</strong> Also led Team Outrage to <strong>6th</strong> at BMSD 2026, <strong>9th</strong> at Google Play Arena BGMI 2026, and guided Team SouL to <strong>4th</strong> at Skyesports Championship 5.0 and <strong>5th</strong> at BMPS 2023.
+                        </p>
+                    </div>
+
+                    <!-- WHY OMEGA IS THE HEART OF OUTRAGE & HONORS -->
+                    <div class="glass-card">
+                        <h2 class="section-heading gold-heading">Leadership Impact &amp; Honors</h2>
+                        <div class="stat-highlight">
+                            <div class="stat-big gold-stat">IGL #1</div>
+                            <div class="stat-sub">
+                                <strong>The Brain Behind Outrage's Firepower</strong><br>
+                                Unlocks NinjaBoi, Slug, Knight &amp; JDGamingYT in late-zone rotations
+                            </div>
+                        </div>
+                        <ul class="award-list">
+                            <li>
+                                <span class="award-event">Chennai Esports Global Championship 2026 (B-Tier)</span>
+                                <span class="award-badge gold-badge">Runners-Up (165 pts) &bull; Led 154–151 Into Final Match ($11,300)</span>
+                            </li>
+                            <li>
+                                <span class="award-event">ESL Snapdragon Pro Series Season 6 (2025 — A-Tier)</span>
+                                <span class="award-badge gold-badge">Finisher #1 &bull; Most WWCD #2 (K9 Esports)</span>
+                            </li>
+                            <li>
+                                <span class="award-event">BGMI Pro Series (BMPS) Season 1 (2022 — A-Tier)</span>
+                                <span class="award-badge gold-badge">Champions &bull; Most Finishes by Squad &bull; Fan Favorite Team</span>
+                            </li>
+                            <li>
+                                <span class="award-event">Skyesports Championship 5.0 (2023 — A-Tier)</span>
+                                <span class="award-badge gold-badge">Semi-Finals Most WWCDs (Team SouL)</span>
+                            </li>
+                            <li>
+                                <span class="award-event">Tactical Masterclass &amp; Zone Control</span>
+                                <span class="award-badge">Renowned for disciplined edge-to-center rotations, calm clutch calls under pressure, and turning aggressive fraggers into cohesive championship squads.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- OMEGA FULL 2026 TOURNAMENT LOG -->
+                <div class="glass-card">
+                    <h2 class="section-heading gold-heading">All 2026 Tournament Results</h2>
+                    <div class="event-table-wrap">
+                        <table class="event-table">
+                            <thead>
+                                <tr>
+                                    <th>Date (2026)</th>
+                                    <th>Tournament</th>
+                                    <th>Tier</th>
+                                    <th>Team</th>
+                                    <th class="align-right">Finish</th>
+                                    <th class="align-right">Prize</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dec 20, 2026</td>
+                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">9th</span></td>
+                                    <td class="align-right">₹50,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 13, 2026</td>
+                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
+                                    <td class="align-right">$11,300</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 8, 2026</td>
+                                    <td>JioBLAST Gully Wars Showdown</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">—</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 29, 2026</td>
+                                    <td>Battlin Open Season 1 - Track 2</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">$258</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 1, 2026</td>
+                                    <td>BGMI International Cup (BMIC) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">5th</span></td>
+                                    <td class="align-right">$6,585</td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 18, 2026</td>
+                                    <td>BGMI Showdown (BMSD) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$4,739</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 6, 2026</td>
+                                    <td>BGMI Masters Series (BGMS) Season 5</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">14th</span></td>
+                                    <td class="align-right">$1,270</td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 21, 2026</td>
+                                    <td>BGMI Pro Series (BMPS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Divine Gaming</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
+                                    <td class="align-right">$63,606</td>
+                                </tr>
+                                <tr>
+                                    <td>Mar 29, 2026</td>
+                                    <td>BGMI Series (BGIS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$16,881</td>
+                                </tr>
+                                <tr>
+                                    <td>Jan 12, 2026</td>
+                                    <td>Blizzard Battlegrounds</td>
+                                    <td>C-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
+                                    <td class="align-right">$2,216</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 PROFILE 2: NINJABOI
+            =========================================== -->
+            <div class="player-profile" id="ninjaboi">
+
+                <!-- HERO CARD -->
+                <div class="glass-card player-hero">
+                    <span class="player-tag">Assaulter &bull; Team Outrage</span>
+                    <h1>Tanjot <span>"NinjaBoi"</span> Singh</h1>
+                    <p class="player-bio">
+                        Competed in over 130 published BGMI tournaments across Global Esports, K9 Esports, Divine Gaming, and Team Outrage, carving a reputation as one of Indian esports' deadliest LAN fraggers. Finished 2026 strong with back-to-back Grand Finals runs, capped by a 2nd-place finish at CEGC 2026 and a 9th-place run at Google Play Arena BGMI 2026.
+                    </p>
+                    <div class="team-pills">
+                        <span class="team-pill">Global Esports (2023–2024)</span>
+                        <span class="team-pill">K9 Esports (2024–2026)</span>
+                        <span class="team-pill">Divine Gaming (2026)</span>
+                        <span class="team-pill active-team">Team Outrage (Present)</span>
+                    </div>
+                </div>
+
+                <!-- UNKNOWN FACTS SECTION -->
+                <div class="glass-card">
+                    <h2 class="section-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <div class="facts-grid">
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 01 &bull; Unmatched Efficiency</div>
+                            <div class="fact-title">Highest FPM in the All-Time Top 10</div>
+                            <p class="fact-desc">
+                                While ranked #4 overall in all-time Indian BGMI LAN finishes (928 kills), NinjaBoi holds the highest Finishes-Per-Match rate (1.59 FPM) among everyone in the Top 10—outpacing players with hundreds more matches played.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 02 &bull; Triple Crown Sweep</div>
+                            <div class="fact-title">Three Individual Awards in One Event</div>
+                            <p class="fact-desc">
+                                At BGIS 2024 with Global Esports, he didn't just win MVP and Most Finishes—he also swept the <strong>Rampage Award</strong> on the exact same day (June 30, 2024), taking home over $5,398 in solo bonus prizes alone.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 03 &bull; Rapid LAN Scaling</div>
+                            <div class="fact-title">Nearly 5x LAN Kill Jump in Three Years</div>
+                            <p class="fact-desc">
+                                His LAN output escalated every single season without a dip—jumping from 86 LAN finishes in 2023 to 105 in 2024, tripling to 314 in 2025, and surging to 423 LAN finishes in 2026.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 04 &bull; Brief Underdog Stint</div>
+                            <div class="fact-title">Played Under "Team Omega" Before K9</div>
+                            <p class="fact-desc">
+                                Between leaving Global Esports in October 2024 and officially signing with K9 Esports in November 2024, NinjaBoi briefly competed under the unsponsored banner <strong>Team Omega</strong> in 1M Dynasty and Deepavali BattleMania.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 05 &bull; Clutch Specialist</div>
+                            <div class="fact-title">Official BMPS 2025 Best Clutch Winner</div>
+                            <p class="fact-desc">
+                                Beyond pure entry fragging, NinjaBoi proved his late-zone composure by winning the official <strong>Best Clutch</strong> individual award at the Battlegrounds Mobile India Pro Series (BMPS) 2025.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 06 &bull; Podium Consistency</div>
+                            <div class="fact-title">28+ Podiums Across 130+ Tournaments</div>
+                            <p class="fact-desc">
+                                Including his runner-up finish at CEGC 2026 (Dec 13, 2026), NinjaBoi continues to sit above a 1-in-5 podium conversion rate across his tracked tournament career.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- INDIVIDUAL FINISHES & AWARDS BREAKDOWN -->
+                <div class="stats-split">
+
+                    <!-- LAN RANKINGS -->
+                    <div class="glass-card">
+                        <h2 class="section-heading">All-Time LAN Finishes</h2>
+                        <div class="stat-highlight">
+                            <div class="stat-big">#4</div>
+                            <div class="stat-sub">
+                                <strong>928 Finishes</strong> in 585 matches<br>
+                                <strong>1.59 FPM</strong> (Highest rate in All-Time Top 10)
+                            </div>
+                        </div>
+                        <ul class="year-list">
+                            <li>
+                                <span>2026 LANs (2nd behind Hunterz)</span>
+                                <span>423 Finishes</span>
+                            </li>
+                            <li>
+                                <span>2025 LANs</span>
+                                <span>314 Finishes</span>
+                            </li>
+                            <li>
+                                <span>2024 LANs</span>
+                                <span>105 Finishes</span>
+                            </li>
+                            <li>
+                                <span>2023 LANs</span>
+                                <span>86 Finishes</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- INDIVIDUAL AWARDS -->
+                    <div class="glass-card">
+                        <h2 class="section-heading">Individual Finish Awards</h2>
+                        <ul class="award-list">
+                            <li>
+                                <span class="award-event">Chennai Esports Global Championship (CEGC) 2026</span>
+                                <span class="award-badge">2nd Place Team &bull; Stage Leader: Best FPM (1.91) &amp; 5x Top Fragger</span>
+                            </li>
+                            <li>
+                                <span class="award-event">BGMI Showdown (BMSD) 2025</span>
+                                <span class="award-badge">Tournament MVP ($2,253)</span>
+                            </li>
+                            <li>
+                                <span class="award-event">BMPS 2025</span>
+                                <span class="award-badge">Best Clutch Award ($583)</span>
+                            </li>
+                            <li>
+                                <span class="award-event">ESL Snapdragon Pro Series Season 6 (2025)</span>
+                                <span class="award-badge">#1 Finisher &bull; Most WWCD #2</span>
+                            </li>
+                            <li>
+                                <span class="award-event">BGIS 2024</span>
+                                <span class="award-badge">Most Finishes &bull; Rampage Award &bull; Tournament MVP</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- NINJABOI FULL 2026 TOURNAMENT LOG -->
+                <div class="glass-card">
+                    <h2 class="section-heading">All 2026 Tournament Results</h2>
+                    <div class="event-table-wrap">
+                        <table class="event-table">
+                            <thead>
+                                <tr>
+                                    <th>Date (2026)</th>
+                                    <th>Tournament</th>
+                                    <th>Tier</th>
+                                    <th>Team</th>
+                                    <th class="align-right">Finish</th>
+                                    <th class="align-right">Prize</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dec 20, 2026</td>
+                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">9th</span></td>
+                                    <td class="align-right">₹50,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 13, 2026</td>
+                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
+                                    <td class="align-right">$11,300</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 8, 2026</td>
+                                    <td>JioBLAST Gully Wars Showdown</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">—</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 29, 2026</td>
+                                    <td>Battlin Open Season 1 - Track 2</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">$258</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 1, 2026</td>
+                                    <td>BGMI International Cup (BMIC) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">5th</span></td>
+                                    <td class="align-right">$6,585</td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 18, 2026</td>
+                                    <td>BGMI Showdown (BMSD) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$4,739</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 6, 2026</td>
+                                    <td>BGMI Masters Series (BGMS) Season 5</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">14th</span></td>
+                                    <td class="align-right">$1,270</td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 21, 2026</td>
+                                    <td>BGMI Pro Series (BMPS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Divine Gaming</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
+                                    <td class="align-right">$63,606</td>
+                                </tr>
+                                <tr>
+                                    <td>Mar 29, 2026</td>
+                                    <td>BGMI Series (BGIS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$16,881</td>
+                                </tr>
+                                <tr>
+                                    <td>Jan 12, 2026</td>
+                                    <td>Blizzard Battlegrounds</td>
+                                    <td>C-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
+                                    <td class="align-right">$2,216</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 PROFILE 3: SLUG
+            =========================================== -->
+            <div class="player-profile" id="slug">
+
+                <!-- HERO CARD -->
+                <div class="glass-card player-hero">
+                    <span class="player-tag">Assaulter &bull; Team Outrage</span>
+                    <h1>Raghuraj <span>"Slug"</span> Singh</h1>
+                    <p class="player-bio">
+                        Playing as an assaulter for Team Outrage alongside Omega, NinjaBoi, and Knight, Slug has competed across Team iNSANE, Global Esports, K9 Esports, Divine Gaming, and Team Outrage—cementing his place among India's top 15 all-time LAN fraggers while earning BMPS 2026 Finals MVP and closing the year with a 2nd-place run at CEGC 2026.
+                    </p>
+                    <div class="team-pills">
+                        <span class="team-pill">Team iNSANE</span>
+                        <span class="team-pill">Global Esports</span>
+                        <span class="team-pill">K9 Esports</span>
+                        <span class="team-pill">Divine Gaming</span>
+                        <span class="team-pill active-team">Team Outrage (Present)</span>
+                    </div>
+                </div>
+
+                <!-- UNKNOWN FACTS SECTION -->
+                <div class="glass-card">
+                    <h2 class="section-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <div class="facts-grid">
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 01 &bull; Unbreakable Core</div>
+                            <div class="fact-title">Four Straight Orgs With NinjaBoi</div>
+                            <p class="fact-desc">
+                                Slug and NinjaBoi form one of BGMI's longest-running assaulter duos—having moved together across four consecutive rosters: Global Esports, K9 Esports, Divine Gaming, and now Team Outrage.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 02 &bull; Shared Crown</div>
+                            <div class="fact-title">Tied #1 Finisher at ESL Snapdragon S6</div>
+                            <p class="fact-desc">
+                                At ESL Snapdragon Pro Series Season 6 (2025), Slug matched teammate NinjaBoi to finish as <strong>Finisher #1</strong> while also earning the <strong>Most WWCD #2</strong> individual recognition in the same event.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 03 &bull; 82% Career LAN Output</div>
+                            <div class="fact-title">Over Four-Fifths of LAN Kills in Two Years</div>
+                            <p class="fact-desc">
+                                Out of his 723 all-time LAN finishes, 597 kills (over 82%) came during his 2025–2026 surge (274 in 2025 and 323 in 2026), jumping more than 7x from his 45 LAN finishes in 2023.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 04 &bull; Knockout Specialist</div>
+                            <div class="fact-title">Back-to-Back Elimination Stage MVPs</div>
+                            <p class="fact-desc">
+                                Before claiming major finals hardware, Slug built a reputation for thriving under elimination pressure—winning <strong>Semi-Finals MVP</strong> at Upthrust Challengers Showdown S2 and <strong>Eliminator Week MVP</strong> at Upthrust India Rising in 2024.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 05 &bull; Top-15 LAN Club</div>
+                            <div class="fact-title">#14 All-Time LAN Finisher in India</div>
+                            <p class="fact-desc">
+                                With 723 finishes across 553 LAN matches (1.31 FPM), Slug sits at #14 in Indian BGMI LAN history—giving Team Outrage two active Top-15 all-time LAN fraggers on the same starting roster.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 06 &bull; Finals Peaker</div>
+                            <div class="fact-title">Crowned BMPS 2026 Finals MVP</div>
+                            <p class="fact-desc">
+                                Delivering his biggest career individual accolade on the grandest stage, Slug captured the <strong>BMPS 2026 Finals MVP</strong> award ($2,120) after leading Divine Gaming to a runner-up finish in the championship lobby.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- INDIVIDUAL FINISHES & AWARDS BREAKDOWN -->
+                <div class="stats-split">
+
+                    <!-- LAN RANKINGS -->
+                    <div class="glass-card">
+                        <h2 class="section-heading">All-Time LAN Finishes</h2>
+                        <div class="stat-highlight">
+                            <div class="stat-big">#14</div>
+                            <div class="stat-sub">
+                                <strong>723 Finishes</strong> across 553 matches<br>
+                                <strong>1.31 FPM</strong> Career LAN Average
+                            </div>
+                        </div>
+                        <ul class="year-list">
+                            <li>
+                                <span>2026 LANs</span>
+                                <span>323 Finishes</span>
+                            </li>
+                            <li>
+                                <span>2025 LANs</span>
+                                <span>274 Finishes</span>
+                            </li>
+                            <li>
+                                <span>2024 LANs</span>
+                                <span>81 Finishes</span>
+                            </li>
+                            <li>
+                                <span>2023 LANs</span>
+                                <span>45 Finishes</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- INDIVIDUAL AWARDS -->
+                    <div class="glass-card">
+                        <h2 class="section-heading">Individual Finish &amp; MVP Awards</h2>
+                        <ul class="award-list">
+                            <li>
+                                <span class="award-event">BGMI Pro Series (BMPS) 2026</span>
+                                <span class="award-badge">Finals MVP ($2,120)</span>
+                            </li>
+                            <li>
+                                <span class="award-event">ESL Snapdragon Pro Series Season 6 (2025)</span>
+                                <span class="award-badge">Finisher #1 &bull; Most WWCD #2</span>
+                            </li>
+                            <li>
+                                <span class="award-event">Upthrust Esports Challengers Showdown S2 (2024)</span>
+                                <span class="award-badge">Semi-Finals MVP</span>
+                            </li>
+                            <li>
+                                <span class="award-event">Upthrust Esports India Rising (2024)</span>
+                                <span class="award-badge">Eliminator Week MVP</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- SLUG FULL 2026 TOURNAMENT LOG -->
+                <div class="glass-card">
+                    <h2 class="section-heading">All 2026 Tournament Results</h2>
+                    <div class="event-table-wrap">
+                        <table class="event-table">
+                            <thead>
+                                <tr>
+                                    <th>Date (2026)</th>
+                                    <th>Tournament</th>
+                                    <th>Tier</th>
+                                    <th>Team</th>
+                                    <th class="align-right">Finish</th>
+                                    <th class="align-right">Prize</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dec 20, 2026</td>
+                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">9th</span></td>
+                                    <td class="align-right">₹50,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 13, 2026</td>
+                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
+                                    <td class="align-right">$11,300</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 8, 2026</td>
+                                    <td>JioBLAST Gully Wars Showdown</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">—</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 29, 2026</td>
+                                    <td>Battlin Open Season 1 - Track 2</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">$258</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 1, 2026</td>
+                                    <td>BGMI International Cup (BMIC) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">5th</span></td>
+                                    <td class="align-right">$6,585</td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 18, 2026</td>
+                                    <td>BGMI Showdown (BMSD) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$4,739</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 6, 2026</td>
+                                    <td>BGMI Masters Series (BGMS) Season 5</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">14th</span></td>
+                                    <td class="align-right">$1,270</td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 21, 2026</td>
+                                    <td>BGMI Pro Series (BMPS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Divine Gaming</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd (MVP)</span></td>
+                                    <td class="align-right">$63,606</td>
+                                </tr>
+                                <tr>
+                                    <td>Mar 29, 2026</td>
+                                    <td>BGMI Series (BGIS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$16,881</td>
+                                </tr>
+                                <tr>
+                                    <td>Jan 12, 2026</td>
+                                    <td>Blizzard Battlegrounds</td>
+                                    <td>C-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
+                                    <td class="align-right">$2,216</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 PROFILE 4: KNIGHT
+            =========================================== -->
+            <div class="player-profile" id="knight">
+
+                <!-- HERO CARD -->
+                <div class="glass-card player-hero">
+                    <span class="player-tag">Assaulter &bull; CEGC 2026 Finals MVP &bull; Team Outrage</span>
+                    <h1>Tanmay <span>"Knight"</span> Sipahiya</h1>
+                    <p class="player-bio">
+                        Playing as an assaulter for Team Outrage alongside Omega, NinjaBoi, Slug, and JDGamingYT, Knight broke into Tier-1 BGMI in 2025 and exploded in 2026 across K9 Esports, Divine Gaming, and Team Outrage—capping his breakout season by winning <strong>CEGC 2026 Finals MVP</strong> (46 finishes).
+                    </p>
+                    <div class="team-pills">
+                        <span class="team-pill">Team H4K</span>
+                        <span class="team-pill">NoNx Esports</span>
+                        <span class="team-pill">K9 Esports</span>
+                        <span class="team-pill">Divine Gaming</span>
+                        <span class="team-pill active-team">Team Outrage (Present)</span>
+                    </div>
+                </div>
+
+                <!-- UNKNOWN FACTS SECTION -->
+                <div class="glass-card">
+                    <h2 class="section-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <div class="facts-grid">
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 01 &bull; Rapid Top-45 Entry</div>
+                            <div class="fact-title">All-Time #44 LAN Rank in Just Two Seasons</div>
+                            <p class="fact-desc">
+                                Despite only breaking into Tier-1 BGMI in 2025, Knight has already racked up 440+ LAN finishes (1.20 FPM career LAN pace)—cracking India's All-Time Top 45 LAN leaderboard faster than almost any newcomer of his generation.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 02 &bull; 3.78x Sophomore Explosion</div>
+                            <div class="fact-title">79%+ of Career LAN Kills Came in 2026</div>
+                            <p class="fact-desc">
+                                After posting 92 LAN finishes during his 2025 rookie Tier-1 year, Knight nearly quadrupled his LAN output in 2026 (348+ tracked finishes)—accounting for the overwhelming majority of his all-time LAN tally.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 03 &bull; Ironclad Domestic Floor</div>
+                            <div class="fact-title">Never Below 1.38 FPM in Any 2026 Domestic Major</div>
+                            <p class="fact-desc">
+                                Across 266 tracked major 2026 tournament matches (388 finishes at 1.46 FPM), Knight never dipped below a 1.38 FPM average in a single Indian domestic major—spanning BGIS, BMPS, BGMS, BMSD, and CEGC.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 04 &bull; Marathon Fragging</div>
+                            <div class="fact-title">263 Finishes Across BGMS &amp; BMSD 2026 Alone</div>
+                            <p class="fact-desc">
+                                In two high-volume 2026 tournaments—BGMI Masters Series (153 finishes in 106 matches) and BGMI Showdown (110 finishes in 70 matches at 1.57 FPM)—Knight delivered 263 kills in 176 games.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 05 &bull; Grand Finals Breakthrough</div>
+                            <div class="fact-title">Crowned CEGC 2026 Finals MVP (46 Finishes)</div>
+                            <p class="fact-desc">
+                                Converting his hot early-tournament 1.58 FPM pace into hardware, Knight finished the Chennai Esports Global Championship (CEGC) 2026 as <strong>Finals MVP</strong> with 46 finishes while leading Team Outrage to 2nd place.
+                            </p>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 06 &bull; Three-Org Core</div>
+                            <div class="fact-title">Teamed With NinjaBoi &amp; Slug Across Three Banners</div>
+                            <p class="fact-desc">
+                                Following early stints with Team H4K and NoNx Esports, Knight linked up with NinjaBoi and Slug at K9 Esports, carried the core through Divine Gaming, and reunited under Team Outrage.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- INDIVIDUAL FINISHES & 2026 MAJOR BREAKDOWN -->
+                <div class="stats-split">
+
+                    <!-- LAN RANKINGS -->
+                    <div class="glass-card">
+                        <h2 class="section-heading">All-Time LAN Finishes &amp; 2026 MVP</h2>
+                        <div class="stat-highlight">
+                            <div class="stat-big">#44</div>
+                            <div class="stat-sub">
+                                <strong>440+ Finishes</strong> tracked across 368+ matches<br>
+                                <strong>CEGC 2026 Finals MVP</strong> (46 Finishes)
+                            </div>
+                        </div>
+                        <ul class="year-list">
+                            <li>
+                                <span>2026 LANs (Breakout Year)</span>
+                                <span>348+ Finishes</span>
+                            </li>
+                            <li>
+                                <span>2025 LANs (Tier-1 Debut Year)</span>
+                                <span>92 Finishes</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 2026 MAJOR EVENTS TABLE -->
+                    <div class="glass-card">
+                        <h2 class="section-heading">2026 Official &amp; Major Event Stats</h2>
+                        <div class="event-table-wrap">
+                            <table class="event-table">
+                                <thead>
+                                    <tr>
+                                        <th>2026 Event</th>
+                                        <th class="align-right">Finishes</th>
+                                        <th class="align-right">Matches</th>
+                                        <th class="align-right">FPM</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CEGC 2026 Finals (MVP)</td>
+                                        <td class="align-right">46</td>
+                                        <td class="align-right">—</td>
+                                        <td class="align-right"><span class="rank-pill champ">MVP</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI Showdown (BMSD) 2026</td>
+                                        <td class="align-right">110</td>
+                                        <td class="align-right">70</td>
+                                        <td class="align-right"><span class="fpm-pill">1.57</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI Masters Series (BGMS) 2026</td>
+                                        <td class="align-right">153</td>
+                                        <td class="align-right">106</td>
+                                        <td class="align-right"><span class="fpm-pill">1.44</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI India Series (BGIS) 2026</td>
+                                        <td class="align-right">26</td>
+                                        <td class="align-right">18</td>
+                                        <td class="align-right"><span class="fpm-pill">1.44</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI Pro Series (BMPS) 2026</td>
+                                        <td class="align-right">58</td>
+                                        <td class="align-right">42</td>
+                                        <td class="align-right"><span class="fpm-pill">1.38</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BGMI International Cup (BMIC) 2026</td>
+                                        <td class="align-right">22</td>
+                                        <td class="align-right">18</td>
+                                        <td class="align-right"><span class="fpm-pill">1.22</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="table-summary-note">
+                            <strong>CEGC 2026 Note:</strong> Knight opened CEGC 2026 on a 1.58 FPM pace (19 finishes in 12 matches) and finished the Grand Finals with <strong>46 finishes</strong> to earn <strong>Finals MVP</strong>.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- KNIGHT FULL 2026 TOURNAMENT LOG -->
+                <div class="glass-card">
+                    <h2 class="section-heading">All 2026 Tournament Results</h2>
+                    <div class="event-table-wrap">
+                        <table class="event-table">
+                            <thead>
+                                <tr>
+                                    <th>Date (2026)</th>
+                                    <th>Tournament</th>
+                                    <th>Tier</th>
+                                    <th>Team</th>
+                                    <th class="align-right">Finish</th>
+                                    <th class="align-right">Prize</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dec 20, 2026</td>
+                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">9th</span></td>
+                                    <td class="align-right">₹50,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 13, 2026</td>
+                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd (MVP)</span></td>
+                                    <td class="align-right">$11,300</td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 8, 2026</td>
+                                    <td>JioBLAST Gully Wars Showdown</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">—</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 29, 2026</td>
+                                    <td>Battlin Open Season 1 - Track 2</td>
+                                    <td>B-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">10th</span></td>
+                                    <td class="align-right">$258</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 1, 2026</td>
+                                    <td>BGMI International Cup (BMIC) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">5th</span></td>
+                                    <td class="align-right">$6,585</td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 18, 2026</td>
+                                    <td>BGMI Showdown (BMSD) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$4,739</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 6, 2026</td>
+                                    <td>BGMI Masters Series (BGMS) Season 5</td>
+                                    <td>A-Tier</td>
+                                    <td>Team Outrage</td>
+                                    <td class="align-right"><span class="rank-pill">14th</span></td>
+                                    <td class="align-right">$1,270</td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 21, 2026</td>
+                                    <td>BGMI Pro Series (BMPS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>Divine Gaming</td>
+                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
+                                    <td class="align-right">$63,606</td>
+                                </tr>
+                                <tr>
+                                    <td>Mar 29, 2026</td>
+                                    <td>BGMI Series (BGIS) 2026</td>
+                                    <td>A-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill">6th</span></td>
+                                    <td class="align-right">$16,881</td>
+                                </tr>
+                                <tr>
+                                    <td>Jan 12, 2026</td>
+                                    <td>Blizzard Battlegrounds</td>
+                                    <td>C-Tier</td>
+                                    <td>K9 Esports</td>
+                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
+                                    <td class="align-right">$2,216</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             SITE FOOTER
+        ========================== -->
+        <footer class="site-footer">
+            <div class="footer-logo-area">
+                <img src="logo.png" alt="Logo" class="footer-logo">
+                <span class="footer-brand">Outrage Esport</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="achivement.html">Achievements</a>
+                <a href="player.html">Players</a>
+                <a href="Review.html">Review</a>
+                <a href="https://www.instagram.com/channel/AbYtG34xFTxatx3b/" target="_blank" class="ig-broadcast-btn" aria-label="Instagram Broadcast Channel">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Broadcast
+                </a>
+            </div>
+
+            <div class="footer-copy">
+                &copy; 2026–2027 Kasukabe Nation. All rights reserved. {AP}
+            </div>
+        </footer>
+
     </main>
 
-    <!-- Scripts: Clock, Menu Toggle, Era Filter & Live Viewers -->
     <script>
-        // Era Filter Functionality
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const achievementCards = document.querySelectorAll('.achievement-card');
+        /* PLAYER TAB SWITCHER */
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const playerProfiles = document.querySelectorAll(".player-profile");
 
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+        tabButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                tabButtons.forEach((b) => b.classList.remove("active"));
+                playerProfiles.forEach((p) => p.classList.remove("active"));
 
-                const selectedTeam = btn.getAttribute('data-team');
-
-                achievementCards.forEach(card => {
-                    if (selectedTeam === 'all' || card.getAttribute('data-team') === selectedTeam) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
+                btn.classList.add("active");
+                const targetId = btn.getAttribute("data-target");
+                document.getElementById(targetId).classList.add("active");
             });
         });
 
-        // Live Clock Script
-        const clockElement = document.getElementById("clock");
+        /* LIVE CLOCK */
+        const clock = document.getElementById("clock");
 
         function updateClock() {
             const now = new Date();
@@ -819,7 +2083,7 @@
             const minutes = now.getMinutes().toString().padStart(2, "0");
             const period = hours24 >= 12 ? "pm" : "am";
 
-            clockElement.innerHTML =
+            clock.innerHTML =
                 `${hours12}<span class="clock-colon">:</span>${minutes}` +
                 `<span class="clock-period">${period}</span>`;
         }
@@ -827,7 +2091,7 @@
         updateClock();
         setInterval(updateClock, 1000);
 
-        // 3-Line Menu Toggle
+        /* 3-LINE MENU TOGGLE */
         const menuToggle = document.getElementById("menuToggle");
         const navMenu = document.getElementById("navMenu");
 
@@ -840,17 +2104,19 @@
             navMenu.classList.remove("active");
         });
 
-        // Live Viewer Counter Simulator
+        /* LIVE VIEWER DISPLAY */
         const viewerCount = document.getElementById("viewerCount");
         let displayedViewers = Math.floor(Math.random() * 71) + 30;
         viewerCount.textContent = displayedViewers;
 
         function updateViewerCount() {
-            displayedViewers = Math.floor(Math.random() * 71) + 30;
+            const newViewers = Math.floor(Math.random() * 71) + 30;
+            displayedViewers = newViewers;
             viewerCount.textContent = displayedViewers;
         }
 
         setInterval(updateViewerCount, 10000);
     </script>
+
 </body>
 </html>
