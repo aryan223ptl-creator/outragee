@@ -49,14 +49,14 @@
             }
         }
 
-        /* HDR-style vignette + ambient glow overlay */
+        /* HDR-style vignette + dual ambient glow */
         .overlay {
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(circle at 20% 20%, rgba(255, 196, 0, 0.14), transparent 42%),
-                radial-gradient(circle at 80% 80%, rgba(255, 69, 0, 0.16), transparent 45%),
-                linear-gradient(180deg, rgba(5, 5, 10, 0.58) 0%, rgba(8, 8, 14, 0.80) 100%);
+                radial-gradient(circle at 18% 22%, rgba(255, 200, 30, 0.16), transparent 44%),
+                radial-gradient(circle at 82% 78%, rgba(255, 65, 25, 0.18), transparent 46%),
+                linear-gradient(180deg, rgba(5, 5, 10, 0.56) 0%, rgba(8, 8, 14, 0.82) 100%);
             z-index: 1;
             pointer-events: none;
         }
@@ -65,8 +65,8 @@
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 860px;
-            background: rgba(14, 14, 22, 0.62);
+            max-width: 900px;
+            background: rgba(14, 14, 22, 0.64);
             backdrop-filter: blur(26px) saturate(180%);
             -webkit-backdrop-filter: blur(26px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -161,11 +161,11 @@
             box-shadow: 0 0 18px rgba(255, 175, 65, 0.45);
         }
 
-        /* Shared Section Card */
+        /* Shared Section Container */
         .roster-section {
-            border-radius: 16px;
-            padding: 22px;
-            margin-bottom: 20px;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 22px;
             text-align: left;
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
@@ -180,13 +180,13 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .section-header h3 {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: 0.4px;
             color: #ffffff;
@@ -201,50 +201,107 @@
             border-radius: 6px;
         }
 
-        /* 1. BGMI Roster — Glowing Pill Layout */
+        /* 1. BGMI Roster — Cyber-Gold HDR Cards */
         .bgmi-box {
-            background: linear-gradient(145deg, rgba(255, 200, 60, 0.08), rgba(0, 0, 0, 0.35));
-            border: 1px solid rgba(255, 210, 90, 0.28);
-            box-shadow: 0 0 24px rgba(255, 195, 50, 0.08);
+            background: linear-gradient(145deg, rgba(255, 200, 40, 0.11), rgba(0, 0, 0, 0.42));
+            border: 1px solid rgba(255, 210, 80, 0.35);
+            box-shadow: 0 0 28px rgba(255, 195, 45, 0.12);
         }
 
         .bgmi-tag {
             color: #ffdf7e;
-            background: rgba(255, 205, 65, 0.15);
-            border: 1px solid rgba(255, 210, 90, 0.35);
+            background: rgba(255, 205, 65, 0.16);
+            border: 1px solid rgba(255, 210, 90, 0.40);
         }
 
-        .bgmi-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            list-style: none;
+        .bgmi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
         }
 
-        .bgmi-list li {
-            background: rgba(255, 255, 255, 0.10);
-            border: 1px solid rgba(255, 223, 126, 0.28);
-            padding: 9px 16px;
+        .bgmi-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 215, 90, 0.08), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(255, 215, 100, 0.25);
+            border-radius: 14px;
+            padding: 16px 18px;
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .bgmi-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd55a, transparent);
+        }
+
+        .bgmi-card:hover {
+            transform: translateY(-3px);
+            border-color: #ffd966;
+            box-shadow: 0 8px 26px rgba(255, 195, 50, 0.30);
+            background: linear-gradient(135deg, rgba(255, 215, 90, 0.14), rgba(255, 255, 255, 0.08));
+        }
+
+        .bgmi-card .slot-label {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 2px 8px;
             border-radius: 999px;
-            font-size: 13px;
+            background: rgba(255, 210, 80, 0.18);
+            color: #ffe38f;
+            border: 1px solid rgba(255, 215, 95, 0.35);
+        }
+
+        .bgmi-card.coach-card {
+            border-color: rgba(110, 220, 255, 0.38);
+            background: linear-gradient(135deg, rgba(60, 195, 255, 0.10), rgba(255, 255, 255, 0.04));
+        }
+
+        .bgmi-card.coach-card::after {
+            background: linear-gradient(90deg, transparent, #60d5ff, transparent);
+        }
+
+        .bgmi-card.coach-card:hover {
+            border-color: #60d5ff;
+            box-shadow: 0 8px 26px rgba(60, 195, 255, 0.28);
+        }
+
+        .bgmi-card.coach-card .slot-label {
+            background: rgba(80, 200, 255, 0.18);
+            color: #9be4ff;
+            border-color: rgba(100, 215, 255, 0.40);
+        }
+
+        .bgmi-card .player-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+
+        .bgmi-card .player-role {
+            font-size: 12.5px;
             font-weight: 600;
-            color: #fff;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .bgmi-list li span {
             color: #ffdf7e;
-            font-weight: 500;
+            margin-top: 4px;
+            display: block;
         }
 
-        .bgmi-list li:hover {
-            transform: translateY(-2px);
-            border-color: #ffdf7e;
-            box-shadow: 0 0 16px rgba(255, 215, 100, 0.35);
+        .bgmi-card.coach-card .player-role {
+            color: #8ee0ff;
         }
 
-        /* 2. Free Fire Lineup — HDR Card Grid Layout */
+        /* 2. Free Fire Lineup — Crimson-Orange HDR Cards */
         .ff-box {
             background: linear-gradient(145deg, rgba(255, 78, 30, 0.11), rgba(0, 0, 0, 0.42));
             border: 1px solid rgba(255, 105, 55, 0.34);
@@ -259,16 +316,16 @@
 
         .ff-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
         }
 
         .player-card {
             position: relative;
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 130, 80, 0.22);
+            border: 1px solid rgba(255, 130, 80, 0.24);
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 15px 16px;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -294,11 +351,11 @@
         }
 
         .player-num {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            background: linear-gradient(135deg, rgba(255, 90, 40, 0.35), rgba(255, 190, 60, 0.2));
-            border: 1px solid rgba(255, 140, 90, 0.4);
+            background: linear-gradient(135deg, rgba(255, 90, 40, 0.35), rgba(255, 190, 60, 0.20));
+            border: 1px solid rgba(255, 140, 90, 0.42);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -313,18 +370,18 @@
             flex-direction: column;
         }
 
-        .player-name {
-            font-size: 15px;
+        .player-card .player-name {
+            font-size: 15.5px;
             font-weight: 700;
             color: #ffffff;
             line-height: 1.25;
         }
 
-        .player-role {
+        .player-card .player-role {
             font-size: 12px;
             font-weight: 600;
             color: #ffaa80;
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         /* Features & Button */
@@ -361,6 +418,7 @@
             .content-container {
                 padding: 28px 18px;
             }
+            .bgmi-grid,
             .ff-grid {
                 grid-template-columns: 1fr;
             }
@@ -390,22 +448,42 @@
                 <button class="tab-btn" data-target="ff">Free Fire Lineup</button>
             </div>
 
-            <!-- BGMI Roster (Pill Style) -->
+            <!-- BGMI Roster (Cyber-Gold HDR Cards) -->
             <section class="roster-section bgmi-box" id="bgmi-section">
                 <div class="section-header">
                     <h3>🎮 BGMI Roster &amp; Staff</h3>
                     <span class="division-tag bgmi-tag">Core Division</span>
                 </div>
-                <ul class="bgmi-list">
-                    <li>Omega <span>(IGL)</span></li>
-                    <li>Ninjaboi <span>(Assaulter)</span></li>
-                    <li>Knight <span>(Assaulter)</span></li>
-                    <li>Slug <span>(Filter Assaulter)</span></li>
-                    <li>Amit Bhai <span>(Coach)</span></li>
-                </ul>
+                <div class="bgmi-grid">
+                    <div class="bgmi-card">
+                        <span class="slot-label">Leader</span>
+                        <div class="player-name">Omega</div>
+                        <span class="player-role">👑 IGL (In-Game Leader)</span>
+                    </div>
+                    <div class="bgmi-card">
+                        <span class="slot-label">Player</span>
+                        <div class="player-name">Ninjaboi</div>
+                        <span class="player-role">⚔️ Assaulter</span>
+                    </div>
+                    <div class="bgmi-card">
+                        <span class="slot-label">Player</span>
+                        <div class="player-name">Knight</div>
+                        <span class="player-role">🔥 Assaulter</span>
+                    </div>
+                    <div class="bgmi-card">
+                        <span class="slot-label">Player</span>
+                        <div class="player-name">Slug</div>
+                        <span class="player-role">🎯 Filter Assaulter</span>
+                    </div>
+                    <div class="bgmi-card coach-card">
+                        <span class="slot-label">Staff</span>
+                        <div class="player-name">Amit Bhai</div>
+                        <span class="player-role">🧠 Coach</span>
+                    </div>
+                </div>
             </section>
 
-            <!-- Free Fire Lineup (HDR Card Grid Style) -->
+            <!-- Free Fire Lineup (Crimson-Orange HDR Cards) -->
             <section class="roster-section ff-box" id="ff-section">
                 <div class="section-header">
                     <h3>🔥 Free Fire Lineup</h3>
