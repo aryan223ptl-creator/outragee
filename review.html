@@ -558,7 +558,7 @@
 
                         <div class="form-group">
                             <label class="label-text" for="fan_name">Your Name / IGN</label>
-                            <input type="text" id="fan_name" name="Fan_Name" required maxlength="28" placeholder="e.g. XYZ_OG">
+                            <input type="text" id="fan_name" name="Fan_Name" required maxlength="28" placeholder="e.g. Aryan_OG">
                         </div>
 
                         <div class="form-group">
@@ -640,7 +640,7 @@
                 </div>
             </div>
 
-            <!-- Wall of Hype (Saved Locally + Sample Cards) -->
+            <!-- Wall of Hype (Saved Locally + Sample Card) -->
             <section class="wall-section">
                 <h2>Recent Fan Drops</h2>
                 <div class="wall-grid" id="wallGrid"></div>
@@ -656,7 +656,7 @@
     <div class="popup-overlay" id="popupOverlay">
         <div class="popup-box">
             <h3>Card Pinned! ⚡</h3>
-            <p>Your fan card has been sent to the admin and added to your Wall of Hype below.</p>
+            <p id="popupMessage">Your fan card has been added to your Wall of Hype below.</p>
             <button class="popup-btn" id="popupCloseBtn">Awesome</button>
         </div>
     </div>
@@ -756,10 +756,11 @@
 
         loadWall();
 
-        // Form Submission
+        // Form Submission (Works locally AND on live hosting)
         const ReviewForm = document.getElementById('ReviewForm');
         const submitBtn = document.getElementById('submitBtn');
         const popupOverlay = document.getElementById('popupOverlay');
+        const popupMessage = document.getElementById('popupMessage');
         const popupCloseBtn = document.getElementById('popupCloseBtn');
 
         ReviewForm.addEventListener('submit', function(e) {
@@ -776,6 +777,23 @@
                 message: formData.get('Fan_Message')
             };
 
+            // Save locally immediately so the wall always updates right away
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            saved.unshift(entry);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 6)));
+            loadWall();
+
+            // If opened directly from your computer/phone (file://), skip email request
+            if (window.location.protocol === 'file:') {
+                popupMessage.textContent = 'Your fan card is pinned locally! Once uploaded to a live website, it will also email you automatically.';
+                popupOverlay.classList.add('active');
+                ReviewForm.reset();
+                updatePreview();
+                submitBtn.textContent = 'Pin My Fan Card';
+                submitBtn.disabled = false;
+                return;
+            }
+
             fetch(ReviewForm.action, {
                 method: 'POST',
                 body: formData,
@@ -783,19 +801,19 @@
             })
             .then(response => {
                 if (response.ok) {
-                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-                    saved.unshift(entry);
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 6)));
-                    loadWall();
+                    popupMessage.textContent = 'Your fan card has been sent to the admin and added to your Wall of Hype below.';
                     popupOverlay.classList.add('active');
                     ReviewForm.reset();
                     updatePreview();
                 } else {
-                    alert('Oops! Something went wrong, please try again.');
+                    popupMessage.textContent = 'Your card was pinned below, though the email service returned an error. Try again later.';
+                    popupOverlay.classList.add('active');
                 }
             })
-            .catch(() => {
-                alert('Network error. Please check your connection.');
+            .catch(err => {
+                console.error('FormSubmit error:', err);
+                popupMessage.textContent = 'Your card was pinned below! The email service could not be reached (it may be blocked by an ad blocker or browser setting).';
+                popupOverlay.classList.add('active');
             })
             .finally(() => {
                 submitBtn.textContent = 'Pin My Fan Card';
