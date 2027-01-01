@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fan Poll - Outrage Esport</title>
+    <title>Fan Locker Room & Review - Outrage Esport</title>
     <style>
         * {
             margin: 0;
@@ -115,7 +115,8 @@
             color: #ffdf7e;
         }
 
-        .Review-page {
+        /* Main Page Wrapper */
+        .review-page {
             position: relative;
             width: 100%;
             min-height: 100vh;
@@ -126,140 +127,179 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 75px 20px 40px;
+            padding: 85px 20px 60px;
         }
 
         @media (max-width: 768px) {
-            .Review-page {
+            .review-page {
                 background-image: url("background-mobile.png");
             }
         }
 
         .overlay {
-            position: absolute;
+            position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
+            background: rgba(0, 0, 0, 0.75);
             z-index: 1;
         }
 
-        .content-container {
+        .page-wrapper {
             position: relative;
             z-index: 2;
-            max-width: 580px;
+            max-width: 960px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.10);
-            backdrop-filter: blur(24px) saturate(150%);
-            -webkit-backdrop-filter: blur(24px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.20);
-            border-radius: 20px;
-            padding: 35px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .header-block {
             text-align: center;
         }
 
-        h1 {
-            font-size: 24px;
-            margin-bottom: 8px;
+        .header-block h1 {
+            font-size: 28px;
             color: #ffffff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            margin-bottom: 6px;
         }
 
         .tagline {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             color: #ffdf7e;
-            margin-bottom: 24px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
         }
 
-        .Review-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            text-align: left;
-            margin-bottom: 20px;
+        /* Two-Column Builder + Live Card Preview */
+        .builder-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .builder-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 18px;
         }
 
-        .form-group:last-of-type {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .question-label {
-            font-size: 14px;
-            color: #ffffff;
+        .label-text {
+            font-size: 13.5px;
             font-weight: 600;
+            color: #ffffff;
         }
 
-        input[type="text"], textarea {
+        input[type="text"], textarea, select {
             width: 100%;
             padding: 11px 14px;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            color: white;
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-radius: 10px;
+            color: #ffffff;
             font-size: 14px;
             outline: none;
             transition: border-color 0.2s ease;
         }
 
-        input[type="text"]:focus, textarea:focus {
+        select option {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
             border-color: #ffdf7e;
         }
 
         textarea {
             resize: vertical;
-            min-height: 85px;
+            min-height: 95px;
         }
 
-        .mcq-options {
+        /* Star Rating */
+        .star-rating {
             display: flex;
-            flex-direction: column;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: #ffdf7e;
+            transform: scale(1.08);
+        }
+
+        /* Vibe / Badge Chips */
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
             gap: 8px;
         }
 
-        .mcq-option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.92);
-            transition: background 0.2s ease, border-color 0.2s ease;
+        .chip-option {
+            position: relative;
         }
 
-        .mcq-option:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 223, 126, 0.5);
+        .chip-option input {
+            display: none;
         }
 
-        .mcq-option input[type="radio"] {
-            accent-color: #ffdf7e;
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
+        .chip-option span {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: rgba(255, 255, 255, 0.85);
             cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chip-option input:checked + span {
+            background: rgba(255, 223, 126, 0.22);
+            border-color: #ffdf7e;
+            color: #ffdf7e;
         }
 
         .submit-btn {
             width: 100%;
             padding: 13px;
-            background: white;
-            color: black;
+            background: #ffffff;
+            color: #000000;
             border: none;
             font-weight: 700;
             font-size: 14px;
@@ -267,7 +307,6 @@
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.30);
             transition: transform 0.2s ease, background 0.2s ease;
-            margin-top: 8px;
         }
 
         .submit-btn:hover {
@@ -275,20 +314,161 @@
             background: #ffdf7e;
         }
 
+        /* Live Fan Pass Card Preview */
+        .preview-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .fan-pass {
+            background: linear-gradient(145deg, rgba(255, 223, 126, 0.16), rgba(15, 15, 15, 0.85));
+            border: 1px solid rgba(255, 223, 126, 0.45);
+            border-radius: 18px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .fan-pass::before {
+            content: "OUTRAGE";
+            position: absolute;
+            right: -12px;
+            bottom: -14px;
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(255, 223, 126, 0.06);
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+
+        .pass-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .pass-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ffdf7e;
+            color: #121212;
+            text-transform: uppercase;
+        }
+
+        .pass-stars {
+            color: #ffdf7e;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .pass-ign {
+            font-size: 21px;
+            font-weight: 800;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .pass-target {
+            font-size: 12.5px;
+            color: #ffdf7e;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pass-message {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.88);
+            font-style: italic;
+            min-height: 54px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .pass-footer {
+            margin-top: 16px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Recent Wall Section */
+        .wall-section h2 {
+            font-size: 18px;
+            margin-bottom: 14px;
+            color: #ffdf7e;
+            text-align: center;
+        }
+
+        .wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .wall-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .wall-item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .wall-item-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .wall-item-tag {
+            font-size: 11px;
+            color: #ffdf7e;
+            font-weight: 600;
+        }
+
+        .wall-item-msg {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 6px;
+        }
+
+        .back-wrap {
+            text-align: center;
+            margin-top: 6px;
+        }
+
         .back-link {
-            display: inline-block;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.72);
             text-decoration: none;
             font-size: 13px;
             transition: color 0.2s ease;
         }
 
         .back-link:hover {
-            color: white;
+            color: #ffffff;
             text-decoration: underline;
         }
 
-        /* Success Popup Modal Overlay */
+        /* Popup Modal */
         .popup-overlay {
             position: fixed;
             inset: 0;
@@ -298,58 +478,46 @@
             display: none;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
         }
 
         .popup-overlay.active {
             display: flex;
-            opacity: 1;
         }
 
         .popup-box {
-            background: rgba(30, 30, 30, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(28, 28, 28, 0.94);
+            border: 1px solid rgba(255, 223, 126, 0.35);
             border-radius: 16px;
-            padding: 30px;
+            padding: 28px;
             max-width: 340px;
             width: 90%;
             text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
-        }
-
-        .popup-overlay.active .popup-box {
-            transform: scale(1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
         }
 
         .popup-box h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
             color: #ffdf7e;
+            margin-bottom: 8px;
         }
 
         .popup-box p {
-            font-size: 14px;
+            font-size: 13.5px;
             color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .popup-btn {
-            padding: 10px 24px;
-            background: white;
-            color: black;
+            padding: 9px 24px;
+            background: #ffffff;
+            color: #000000;
             border: none;
             border-radius: 999px;
-            font-weight: 600;
-            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
-            transition: transform 0.2s ease;
         }
 
         .popup-btn:hover {
-            transform: scale(1.05);
+            background: #ffdf7e;
         }
     </style>
 </head>
@@ -368,230 +536,133 @@
             <a href="achivement.html">Achievements</a>
             <a href="Unknown Facts.html">Unknown Facts</a>
             <a href="player.html">Players</a>
-            <a href="Review.html" class="active">Review</a>
+            <a href="review.html" class="active">Review</a>
         </nav>
     </div>
 
-    <main class="Review-page">
+    <main class="review-page">
         <div class="overlay"></div>
 
-        <div class="content-container">
-            <h1>🚨 Is The Legacy Destroyed? 💔</h1>
-            <div class="tagline">⚡ Outrage Esport Fan Poll ⚡</div>
+        <div class="page-wrapper">
+            <div class="header-block">
+                <h1>Outrage Fan Locker Room ⚡</h1>
+                <div class="tagline">Create Your Fan Card • Rate The Site • Drop A Shoutout</div>
+            </div>
 
-            <form class="Review-form" id="ReviewForm" action="https://formsubmit.co/ajax/aryan223ptl@gmail.com" method="POST">
-                <input type="hidden" name="_subject" value="New Fan Poll Vote - Team Outrage & Omega">
-                <input type="hidden" name="_captcha" value="false">
+            <div class="builder-grid">
+                <!-- Left: Review & Shoutout Form -->
+                <div class="glass-card">
+                    <form id="ReviewForm" action="https://formsubmit.co/ajax/aryan223ptl@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="New Fan Locker Room Card - Outrage Esport">
+                        <input type="hidden" name="_captcha" value="false">
 
-                <!-- Fan Name / IGN -->
-                <div class="form-group">
-                    <label class="question-label" for="fan_name">Your Name / In-Game Name (IGN)</label>
-                    <input type="text" id="fan_name" name="Fan_Name" required placeholder="Enter your name or IGN">
+                        <div class="form-group">
+                            <label class="label-text" for="fan_name">Your Name / IGN</label>
+                            <input type="text" id="fan_name" name="Fan_Name" required maxlength="28" placeholder="e.g. Aryan_OG">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label-text" for="shoutout_target">Shoutout To</label>
+                            <select id="shoutout_target" name="Shoutout_To">
+                                <option value="Full Outrage Squad">Full Outrage Squad ⚡</option>
+                                <option value="Omega (IGL)">Omega (IGL) 🧠</option>
+                                <option value="NinjaBoi">NinjaBoi 🔥</option>
+                                <option value="Knight">Knight 💥</option>
+                                <option value="Slug">Slug 🎯</option>
+                                <option value="JDGamingYT">JDGamingYT 🚀</option>
+                                <option value="Coach Amitbhai">Coach Amitbhai 🤝</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label-text">Pick Your Card Badge</label>
+                            <div class="chip-group">
+                                <label class="chip-option">
+                                    <input type="radio" name="Fan_Badge" value="Day-1 Supporter" checked>
+                                    <span>Day-1 Supporter</span>
+                                </label>
+                                <label class="chip-option">
+                                    <input type="radio" name="Fan_Badge" value="Clutch Believer">
+                                    <span>Clutch Believer</span>
+                                </label>
+                                <label class="chip-option">
+                                    <input type="radio" name="Fan_Badge" value="IGL Fan">
+                                    <span>IGL Fan</span>
+                                </label>
+                                <label class="chip-option">
+                                    <input type="radio" name="Fan_Badge" value="Hype Machine">
+                                    <span>Hype Machine</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label-text">Rate This Fanpage</label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="Site_Rating" value="5" checked>
+                                <label for="star5" title="5 stars">★</label>
+                                <input type="radio" id="star4" name="Site_Rating" value="4">
+                                <label for="star4" title="4 stars">★</label>
+                                <input type="radio" id="star3" name="Site_Rating" value="3">
+                                <label for="star3" title="3 stars">★</label>
+                                <input type="radio" id="star2" name="Site_Rating" value="2">
+                                <label for="star2" title="2 stars">★</label>
+                                <input type="radio" id="star1" name="Site_Rating" value="1">
+                                <label for="star1" title="1 star">★</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label-text" for="fan_message">Your Review or Squad Message</label>
+                            <textarea id="fan_message" name="Fan_Message" required maxlength="220" placeholder="Drop your feedback for the website or a hype line for the squad..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">Pin My Fan Card</button>
+                    </form>
                 </div>
 
-                <!-- MCQ 1: Team Outrage & Apex Gaming Rumours -->
-                <div class="form-group">
-                    <label class="question-label">1. Whispers say Team Omega's current lineup might leave Team Outrage for Jonathan's Apex Gaming. What's your take?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q1_Team_Outrage_Apex_Rumour" value="Hyped! Omega & Co. in Apex Gaming will dominate" required>
-                            <span>Hyped! Omega & Co. in Apex Gaming will dominate 🔥</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q1_Team_Outrage_Apex_Rumour" value="Heartbroken - their legacy belongs to Team Outrage">
-                            <span>Heartbroken—their legacy belongs to Team Outrage 💔</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q1_Team_Outrage_Apex_Rumour" value="Just rumours, they are staying in Outrage">
-                            <span>Just rumours—they aren't going anywhere 👀</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q1_Team_Outrage_Apex_Rumour" value="Will support the squad no matter which banner they play under">
-                            <span>Will support the boys no matter which banner they play under 🙌</span>
-                        </label>
+                <!-- Right: Live Fan Card Preview -->
+                <div class="glass-card">
+                    <div class="preview-title">Live Fan Pass Preview</div>
+                    <div class="fan-pass">
+                        <div class="pass-top">
+                            <span class="pass-badge" id="previewBadge">Day-1 Supporter</span>
+                            <span class="pass-stars" id="previewStars">★★★★★</span>
+                        </div>
+                        <div class="pass-ign" id="previewName">Your IGN Here</div>
+                        <div class="pass-target" id="previewTarget">Shoutout: Full Outrage Squad</div>
+                        <div class="pass-message" id="previewMessage">"Your message for Team Outrage or review of this fanpage will appear right here..."</div>
+                        <div class="pass-footer">
+                            <span>OUTRAGE ESPORT FANZONE</span>
+                            <span id="previewDate"></span>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- MCQ 2: Knight's Deleted Instagram Story -->
-                <div class="form-group">
-                    <label class="question-label">2. Knight put "Open for Opportunity" on his Instagram story and deleted it within 5–8 minutes. Was it a prank or a real sign?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q2_Knight_Deleted_Story" value="100% a prank / troll by Knight on the fans" required>
-                            <span>100% a prank / troll by Knight to scare the fans 😂</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q2_Knight_Deleted_Story" value="Posted early by mistake before official roster news">
-                            <span>Posted early by mistake before an official roster announcement 👀</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q2_Knight_Deleted_Story" value="He is genuinely exploring options away from the squad">
-                            <span>He might genuinely be exploring options away from the squad 💔</span>
-                        </label>
-                    </div>
-                </div>
+            <!-- Wall of Hype (Saved Locally + Sample Cards) -->
+            <section class="wall-section">
+                <h2>Recent Fan Drops</h2>
+                <div class="wall-grid" id="wallGrid"></div>
+            </section>
 
-                <!-- MCQ 3: JDGamingYT's Signing & 5-Man Roster Rumours -->
-                <div class="form-group">
-                    <label class="question-label">3. With JDGamingYT joining Team Outrage in November 2026 as the 5th player, what do you think the real plan is?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q3_JDGamingYT_5th_Man" value="Backup / rotation option if Knight or another player leaves" required>
-                            <span>Backup / rotation option in case Knight or another player leaves 🔄</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q3_JDGamingYT_5th_Man" value="Map-specific tactical 5th man to boost CEGC & 2027 dominance">
-                            <span>Map-specific tactical 5th man to boost their CEGC & 2027 run 🧠</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q3_JDGamingYT_5th_Man" value="Proves the core 4 (Omega, Slug, NinjaBoi, Knight) are staying put">
-                            <span>Proves they are building around the core 4, not breaking up 💪</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MCQ 4: Omega's Owner + IGL Rumours -->
-                <div class="form-group">
-                    <label class="question-label">4. Rumours say Omega holds an ownership stake in Team Outrage. If true, how likely is it that he actually leaves for another org?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q4_Omega_Owner_Rumour" value="Zero chance—an owner won't abandon his own banner" required>
-                            <span>Zero chance—an owner won't abandon his own org banner 👑</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q4_Omega_Owner_Rumour" value="Only possible via a mega merger or full roster buyout">
-                            <span>Only possible through a massive org merger or full buyout 💰</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q4_Omega_Owner_Rumour" value="BGMI business is unpredictable—anything can happen">
-                            <span>BGMI esports business is unpredictable—anything can happen 🎲</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MCQ 5: NinjaBoi & Slug Poaching Whispers -->
-                <div class="form-group">
-                    <label class="question-label">5. Tier-1 orgs (like GodLike, SouL, & Apex) are always rumoured to be eyeing NinjaBoi's entry fragging and Slug's clutch survival. Do you think either would ever split from Omega?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q5_NinjaBoi_Slug_Poaching" value="Never—the Divine-to-Outrage core is a package deal" required>
-                            <span>Never—this former Divine core is strictly a package deal 🔒</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q5_NinjaBoi_Slug_Poaching" value="A huge Tier-1 salary offer could tempt one of them">
-                            <span>A massive Tier-1 salary offer could tempt at least one of them 💸</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q5_NinjaBoi_Slug_Poaching" value="After topping CEGC Group Stage 1 at #1, why leave a winning team?">
-                            <span>After topping CEGC Group Stage 1 at #1, why leave a winning squad? 🏆</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MCQ 6: Player Spotlight - MVP / Backbone of the Roster -->
-                <div class="form-group">
-                    <label class="question-label">6. Between Ninjaboi's insane firepower, Knight's clutch plays, Slug's filter role, and Omega's IGLing—who is the true backbone of this roster?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q6_Roster_Backbone" value="Omega (IGL & Mastermind)" required>
-                            <span>Omega — the IGL & mastermind behind every zone call 🧠</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q6_Roster_Backbone" value="Ninjaboi & Knight (The Unstoppable Assault Duo)">
-                            <span>Ninjaboi & Knight — the unstoppable frontline assault duo 🔥</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q6_Roster_Backbone" value="Slug (The Silent Clutch Filter)">
-                            <span>Slug — the silent clutch filter who holds the team together 🎯</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q6_Roster_Backbone" value="Coach Amitbhai & All 4 Players Equally">
-                            <span>Coach Amitbhai & all players equally—none can be replaced 🤝</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MCQ 7: Brotherhood Check -->
-                <div class="form-group">
-                    <label class="question-label">7. Do you think Knight would ever leave his brothers (Ninjaboi, Omega, Slug & Coach Amitbhai) to join another team alone?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q7_Brotherhood_Check" value="Never, they stick together through everything" required>
-                            <span>Never! Their brotherhood is unbreakable 🤝</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q7_Brotherhood_Check" value="If they leave Outrage, all of them move together">
-                            <span>If they leave Outrage, all of them move together—never solo 💯</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q7_Brotherhood_Check" value="Anything can happen in BGMI roster shuffles">
-                            <span>Anything can happen during BGMI roster shuffles 🤔</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MCQ 8: Omega + Jonathan Combo -->
-                <div class="form-group">
-                    <label class="question-label">8. If the Apex Gaming transfer actually happens, how dangerous will Omega's leadership + Ninjaboi & Knight's gunpower be under Jonathan's org?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q8_Apex_Synergy" value="Instant championship contenders" required>
-                            <span>Instant championship contenders 🏆</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q8_Apex_Synergy" value="Strong squad, just needs time to settle">
-                            <span>Strong squad, will just need a little time to settle ⏳</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q8_Apex_Synergy" value="Won't happen, they are staying in Team Outrage">
-                            <span>Won't happen—their home is Team Outrage ⚡</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MCQ 9: Team Outrage's Future -->
-                <div class="form-group">
-                    <label class="question-label">9. If this really is the end of an era for the current lineup, what should Team Outrage do next?</label>
-                    <div class="mcq-options">
-                        <label class="mcq-option">
-                            <input type="radio" name="Q9_Outrage_Future" value="Sign a proven Tier-1 lineup right away" required>
-                            <span>Sign a proven Tier-1 lineup right away</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q9_Outrage_Future" value="Scout fresh underdog grinders and build a new legacy">
-                            <span>Scout fresh underdog grinders and build a new legacy</span>
-                        </label>
-                        <label class="mcq-option">
-                            <input type="radio" name="Q9_Outrage_Future" value="Do whatever it takes to retain Omega, Ninjaboi, Knight, Slug & Amitbhai">
-                            <span>Do whatever it takes to retain this exact squad!</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Typing Question -->
-                <div class="form-group">
-                    <label class="question-label" for="fan_message">10. Drop a message for Omega, Ninjaboi, Knight, Slug, JDGamingYT & Coach Amitbhai (and tell Knight what you think of that 5-min story!):</label>
-                    <textarea id="fan_message" name="Q10_Fan_Message" required placeholder="Write your message for the team and players..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn" id="submitBtn">Submit My Vote</button>
-            </form>
-
-            <a href="index.html" class="back-link">← Back to Home</a>
+            <div class="back-wrap">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
         </div>
     </main>
 
-    <!-- Success Popup Modal -->
+    <!-- Success Popup -->
     <div class="popup-overlay" id="popupOverlay">
         <div class="popup-box">
-            <h3>Vote Recorded! ⚡</h3>
-            <p>Thanks for sharing your take on Team Outrage, Knight's story & the roster rumours!</p>
-            <button class="popup-btn" id="popupCloseBtn">OK</button>
+            <h3>Card Pinned! ⚡</h3>
+            <p>Your fan card has been sent to the admin and added to your Wall of Hype below.</p>
+            <button class="popup-btn" id="popupCloseBtn">Awesome</button>
         </div>
     </div>
 
     <script>
-        // Menu Bar Toggle Logic
+        // Menu Bar Toggle
         const menuToggle = document.getElementById('menuToggle');
         const navMenu = document.getElementById('navMenu');
 
@@ -608,7 +679,84 @@
             }
         });
 
-        // Form Submission Logic
+        // Live Fan Card Preview Logic
+        const fanNameInput = document.getElementById('fan_name');
+        const targetSelect = document.getElementById('shoutout_target');
+        const messageInput = document.getElementById('fan_message');
+        const previewName = document.getElementById('previewName');
+        const previewTarget = document.getElementById('previewTarget');
+        const previewMessage = document.getElementById('previewMessage');
+        const previewBadge = document.getElementById('previewBadge');
+        const previewStars = document.getElementById('previewStars');
+        const previewDate = document.getElementById('previewDate');
+
+        previewDate.textContent = new Date().toLocaleDateString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        });
+
+        function updatePreview() {
+            previewName.textContent = fanNameInput.value.trim() || 'Your IGN Here';
+            previewTarget.textContent = 'Shoutout: ' + targetSelect.value;
+            previewMessage.textContent = messageInput.value.trim()
+                ? `"${messageInput.value.trim()}"`
+                : '"Your message for Team Outrage or review of this fanpage will appear right here..."';
+
+            const badge = document.querySelector('input[name="Fan_Badge"]:checked');
+            if (badge) previewBadge.textContent = badge.value;
+
+            const rating = document.querySelector('input[name="Site_Rating"]:checked');
+            const count = rating ? Number(rating.value) : 5;
+            previewStars.textContent = '★'.repeat(count) + '☆'.repeat(5 - count);
+        }
+
+        fanNameInput.addEventListener('input', updatePreview);
+        targetSelect.addEventListener('change', updatePreview);
+        messageInput.addEventListener('input', updatePreview);
+        document.querySelectorAll('input[name="Fan_Badge"], input[name="Site_Rating"]').forEach(el => {
+            el.addEventListener('change', updatePreview);
+        });
+
+        // Wall of Hype (LocalStorage + Starter Note)
+        const STORAGE_KEY = 'outrage_fan_wall_v1';
+        const wallGrid = document.getElementById('wallGrid');
+
+        function loadWall() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const starter = [
+                {
+                    name: 'OutrageFan_01',
+                    target: 'Full Outrage Squad',
+                    badge: 'Day-1 Supporter',
+                    rating: 5,
+                    message: 'Clean dark design! Keep updating the achievements and player stats for 2027.'
+                }
+            ];
+            const items = [...saved, ...starter].slice(0, 6);
+            wallGrid.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'wall-item';
+                card.innerHTML = `
+                    <div class="wall-item-head">
+                        <span class="wall-item-name"></span>
+                        <span class="pass-stars">${'★'.repeat(item.rating || 5)}</span>
+                    </div>
+                    <div class="wall-item-tag"></div>
+                    <div class="wall-item-msg"></div>
+                `;
+                card.querySelector('.wall-item-name').textContent = item.name;
+                card.querySelector('.wall-item-tag').textContent = `${item.badge} • To: ${item.target}`;
+                card.querySelector('.wall-item-msg').textContent = `"${item.message}"`;
+                wallGrid.appendChild(card);
+            });
+        }
+
+        loadWall();
+
+        // Form Submission
         const ReviewForm = document.getElementById('ReviewForm');
         const submitBtn = document.getElementById('submitBtn');
         const popupOverlay = document.getElementById('popupOverlay');
@@ -616,44 +764,48 @@
 
         ReviewForm.addEventListener('submit', function(e) {
             e.preventDefault();
-
-            submitBtn.textContent = "Submitting...";
+            submitBtn.textContent = 'Pinning...';
             submitBtn.disabled = true;
 
             const formData = new FormData(ReviewForm);
+            const entry = {
+                name: formData.get('Fan_Name'),
+                target: formData.get('Shoutout_To'),
+                badge: formData.get('Fan_Badge'),
+                rating: Number(formData.get('Site_Rating') || 5),
+                message: formData.get('Fan_Message')
+            };
 
             fetch(ReviewForm.action, {
                 method: 'POST',
                 body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                headers: { 'Accept': 'application/json' }
             })
             .then(response => {
                 if (response.ok) {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                    saved.unshift(entry);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 6)));
+                    loadWall();
                     popupOverlay.classList.add('active');
                     ReviewForm.reset();
+                    updatePreview();
                 } else {
-                    alert("Oops! Something went wrong, please try again.");
+                    alert('Oops! Something went wrong, please try again.');
                 }
             })
-            .catch(error => {
-                alert("Network error. Please check your connection.");
+            .catch(() => {
+                alert('Network error. Please check your connection.');
             })
             .finally(() => {
-                submitBtn.textContent = "Submit My Vote";
+                submitBtn.textContent = 'Pin My Fan Card';
                 submitBtn.disabled = false;
             });
         });
 
-        popupCloseBtn.addEventListener('click', function() {
-            popupOverlay.classList.remove('active');
-        });
-
-        popupOverlay.addEventListener('click', function(e) {
-            if (e.target === popupOverlay) {
-                popupOverlay.classList.remove('active');
-            }
+        popupCloseBtn.addEventListener('click', () => popupOverlay.classList.remove('active'));
+        popupOverlay.addEventListener('click', e => {
+            if (e.target === popupOverlay) popupOverlay.classList.remove('active');
         });
     </script>
 
