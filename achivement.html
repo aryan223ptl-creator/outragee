@@ -38,7 +38,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-
             background-image: url("background.png");
             background-size: cover;
             background-position: center;
@@ -261,7 +260,7 @@
         .player-tabs {
             position: relative;
             z-index: 10;
-            width: min(960px, calc(100vw - 40px));
+            width: min(980px, calc(100vw - 40px));
             margin: 0 auto 18px auto;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -349,7 +348,7 @@
         .dossier-wrapper {
             position: relative;
             z-index: 10;
-            width: min(960px, calc(100vw - 40px));
+            width: min(980px, calc(100vw - 40px));
             margin: 0 auto 40px auto;
             display: flex;
             flex-direction: column;
@@ -390,7 +389,6 @@
             gap: 12px;
         }
 
-        /* Captain / Owner Highlight Card for Omega */
         .captain-hero {
             border-left: 4px solid #ffc107;
             border-top: 1px solid rgba(255, 193, 7, 0.35);
@@ -440,7 +438,6 @@
             color: rgba(255, 255, 255, 0.84);
         }
 
-        /* Quick Key Metrics Strip for Omega */
         .captain-metrics {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -461,11 +458,19 @@
             padding: 10px 12px;
         }
 
+        .metric-box.red-box {
+            border-color: rgba(255, 48, 48, 0.28);
+        }
+
         .metric-val {
             font-size: 17px;
             font-weight: 800;
             color: #ffd54f;
             line-height: 1.2;
+        }
+
+        .metric-box.red-box .metric-val {
+            color: #ff5c5c;
         }
 
         .metric-lbl {
@@ -581,7 +586,7 @@
             color: rgba(255, 255, 255, 0.78);
         }
 
-        /* LAN & Awards Breakdown Grid */
+        /* Split Stats Grid */
         .stats-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -672,7 +677,7 @@
             color: #ffd54f;
         }
 
-        /* Major Event Breakdown Table */
+        /* Tables */
         .event-table-wrap {
             width: 100%;
             overflow-x: auto;
@@ -843,53 +848,20 @@
            MOBILE RESPONSIVE
         ========================== */
         @media (max-width: 768px) {
-            .clock {
-                display: none;
-            }
-
-            .menu-container {
-                left: 15px;
-                top: 20px;
-            }
-
-            .menu-toggle {
-                width: 42px;
-                height: 42px;
-            }
-
-            .nav-menu {
-                width: 165px;
-                top: 49px;
-            }
-
-            .logo-container {
-                top: 12px;
-                margin-bottom: 14px;
-            }
-
-            .logo {
-                width: min(115px, 35vw);
-                max-width: 115px;
-            }
-
-            .live-viewers {
-                top: 15px;
-                right: 15px;
-                padding: 8px 11px;
-                font-size: 11px;
-            }
-
-            .glass-card {
-                padding: 18px;
-            }
-
+            .clock { display: none; }
+            .menu-container { left: 15px; top: 20px; }
+            .menu-toggle { width: 42px; height: 42px; }
+            .nav-menu { width: 165px; top: 49px; }
+            .logo-container { top: 12px; margin-bottom: 14px; }
+            .logo { width: min(115px, 35vw); max-width: 115px; }
+            .live-viewers { top: 15px; right: 15px; padding: 8px 11px; font-size: 11px; }
+            .glass-card { padding: 18px; }
             .site-footer {
                 flex-direction: column;
                 gap: 10px;
                 padding: 12px 15px;
                 text-align: center;
             }
-
             .footer-links {
                 flex-wrap: wrap;
                 justify-content: center;
@@ -904,13 +876,9 @@
     <main class="homepage">
 
         <div>
-            <!-- DARK OVERLAY -->
             <div class="overlay"></div>
-
-            <!-- TOP LEFT CLOCK -->
             <div class="clock" id="clock" aria-label="Current time"></div>
 
-            <!-- TOP LEFT 3-LINE MENU BAR -->
             <div class="menu-container">
                 <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
                     <span></span>
@@ -926,25 +894,17 @@
                 </nav>
             </div>
 
-            <!-- LIVE VIEWER COUNTER -->
             <div class="live-viewers" id="liveViewers">
                 <span class="live-dot"></span>
                 <span id="viewerCount">45</span> watching now
             </div>
 
-            <!-- CENTER LOGO -->
             <div class="logo-container">
-                <img
-                    src="logo.png"
-                    alt="Outrage Esport"
-                    width="930"
-                    height="627"
-                    class="logo"
-                >
+                <img src="logo.png" alt="Outrage Esport" width="930" height="627" class="logo">
             </div>
         </div>
 
-        <!-- PLAYER TABS (OMEGA FEATURED FIRST AS CAPTAIN & OWNER) -->
+        <!-- PLAYER TABS -->
         <div class="player-tabs">
             <button type="button" class="tab-btn captain-tab active" data-target="omega">
                 Sahil "Omega" Jakhar
@@ -964,9 +924,7 @@
             </button>
         </div>
 
-        <!-- =========================
-             PLAYER DOSSIER CONTENT
-        ========================== -->
+        <!-- DOSSIER WRAPPER -->
         <section class="dossier-wrapper">
 
             <!-- ==========================================
@@ -974,12 +932,11 @@
             =========================================== -->
             <div class="player-profile active" id="omega">
 
-                <!-- HERO CARD -->
                 <div class="glass-card player-hero captain-hero">
                     <span class="player-tag captain-tag">IGL &bull; Team Captain &amp; Owner &bull; The Mastermind</span>
                     <h1>Sahil <span>"Omega"</span> Jakhar</h1>
                     <p class="player-bio">
-                        The tactical backbone, In-Game Leader (IGL), and Owner of Team Outrage. Born February 24, 2000, Omega is widely regarded as one of the sharpest macro minds and most resilient captains in Indian esports history—having led two completely different generations of rosters (Team SouL and K9 Esports) to official Tier-1 BGMI national championships while representing India on the global stage. Through the end of 2026, Omega has accumulated 302 tracked tournament appearances and over $111,086 in recorded career earnings ($22,020 in 2026 alone).
+                        The tactical backbone, In-Game Leader (IGL), and Owner of Team Outrage (launched August 3, 2026). Born February 24, 2000 (Age 26), Omega has led two completely different generations of rosters (Team SouL and K9 Esports) to official Tier-1 BGMI national championships while representing India on the global stage. Through the end of 2026, he has logged <strong>302 tracked tournament results</strong> (including 1 S-Tier event), <strong>12 individual honours</strong>, and <strong>$111,086</strong> in tracked career prize earnings (peak year: 2022 at $36,486; 2026: $22,020).
                     </p>
 
                     <div class="captain-metrics">
@@ -992,8 +949,8 @@
                             <div class="metric-lbl">Tracked Career Earnings</div>
                         </div>
                         <div class="metric-box">
-                            <div class="metric-val">2019–2026</div>
-                            <div class="metric-lbl">7+ Years Tier-1 IGL</div>
+                            <div class="metric-val">302 Events</div>
+                            <div class="metric-lbl">Tracked Tournament Log</div>
                         </div>
                         <div class="metric-box">
                             <div class="metric-val">Player + Owner</div>
@@ -1002,36 +959,35 @@
                     </div>
 
                     <div class="team-pills">
-                        <span class="team-pill">Maximus Alpha (2019)</span>
-                        <span class="team-pill">Team 8Bit (2020)</span>
-                        <span class="team-pill">Chemin Esports (2021–2022)</span>
-                        <span class="team-pill">Team SouL (2022–2023)</span>
-                        <span class="team-pill">Carnival Gaming (2024)</span>
-                        <span class="team-pill">WSB Gaming (2024)</span>
-                        <span class="team-pill">K9 Esports (2024–2026)</span>
-                        <span class="team-pill">Divine Gaming (2026)</span>
-                        <span class="team-pill captain-team">Team Outrage — Captain &amp; Owner (Present)</span>
+                        <span class="team-pill">Maximus Alpha (2019–2020)</span>
+                        <span class="team-pill">Team 8Bit (Aug–Nov 2020)</span>
+                        <span class="team-pill">Chemin Esports (Oct 2021–Jan 2022)</span>
+                        <span class="team-pill">Team SouL (Jan 2022–Dec 2023)</span>
+                        <span class="team-pill">Carnival Gaming (Jan–Aug 2024)</span>
+                        <span class="team-pill">WSB Gaming (Aug–Nov 2024)</span>
+                        <span class="team-pill">K9 Esports (Nov 2024–Apr 2026)</span>
+                        <span class="team-pill">Divine Gaming (May–Aug 2026)</span>
+                        <span class="team-pill captain-team">Team Outrage — Captain &amp; Owner (Aug 3, 2026–Present)</span>
                     </div>
                 </div>
 
-                <!-- UNKNOWN FACTS SECTION -->
+                <!-- UNKNOWN FACTS -->
                 <div class="glass-card">
-                    <h2 class="section-heading gold-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <h2 class="section-heading gold-heading">Lifetime Unknown &amp; Lesser-Known Facts</h2>
                     <div class="facts-grid">
-
                         <div class="fact-item gold-fact">
                             <div class="fact-number">Fact 01 &bull; Army Family Roots</div>
                             <div class="fact-title">Frequent Childhood Relocations Shaped His IGL Comms</div>
                             <p class="fact-desc">
-                                Growing up in an army-connected family, Omega frequently moved across cities during his childhood. Constantly adapting to new schools and friend circles built the calm communication, adaptability, and leadership instincts that define his late-zone shot-calling today.
+                                Growing up in an army-connected family, Omega moved across cities frequently during childhood. Constantly adapting to new schools and friend circles built the calm communication, adaptability, and leadership instincts behind his late-zone shot-calling.
                             </p>
                         </div>
 
                         <div class="fact-item gold-fact">
                             <div class="fact-number">Fact 02 &bull; Dual Role Pioneer</div>
-                            <div class="fact-title">Both Active IGL and Owner of Team Outrage</div>
+                            <div class="fact-title">Active IGL, Captain &amp; Owner of Team Outrage</div>
                             <p class="fact-desc">
-                                When Team Outrage launched on August 3, 2026, Omega didn't just step in as the squad's In-Game Leader—he officially took charge as the <strong>Owner and Team Captain</strong>, building a player-first home for NinjaBoi, Slug, Knight, JDGamingYT, Manager Ravan, and Coach Amit.
+                                When Team Outrage launched on August 3, 2026, Omega didn't just step in as the In-Game Leader—he officially took charge as <strong>Owner and Team Captain</strong>, uniting NinjaBoi, Slug, Knight, JDGamingYT, Manager Aryan "RAVAN" Choudhary, and Coach Amit Dubey.
                             </p>
                         </div>
 
@@ -1039,7 +995,7 @@
                             <div class="fact-number">Fact 03 &bull; Multi-Era Champion IGL</div>
                             <div class="fact-title">Won Major Titles 3+ Years Apart With Different Squads</div>
                             <p class="fact-desc">
-                                Very few Indian IGLs have conquered multiple eras of BGMI. Omega captained <strong>Team SouL</strong> to the BMPS Season 1 trophy in June 2022, then rebuilt from scratch to captain <strong>K9 Esports</strong> to the BGMI Masters Series (BGMS) Season 4 championship in September 2025.
+                                Omega captained <strong>Team SouL</strong> to the BMPS Season 1 trophy in June 2022 ($95,935 team prize), then rebuilt from scratch to captain <strong>K9 Esports</strong> to the BGMS Season 4 championship in September 2025 ($67,967 team prize).
                             </p>
                         </div>
 
@@ -1047,15 +1003,15 @@
                             <div class="fact-number">Fact 04 &bull; Grassroots Architect</div>
                             <div class="fact-title">Built His Own Squad From Scratch in 2019</div>
                             <p class="fact-desc">
-                                After failing to qualify in his very first tournament, Omega realized raw aim alone wasn't enough without structure. He founded <strong>Team Maximus Alpha</strong> from the ground up and shocked the circuit by reaching #7 in the PUBG Mobile India Series (PMIS) 2019 Grand Finals.
+                                After failing to qualify in his very first tournament, Omega realized raw aim wasn't enough without structure. He founded <strong>Team Maximus Alpha</strong> and shocked the circuit by reaching #7 in the PMIS 2019 Grand Finals.
                             </p>
                         </div>
 
                         <div class="fact-item gold-fact">
                             <div class="fact-number">Fact 05 &bull; The "Team Omega" Legacy</div>
-                            <div class="fact-title">His Unsponsored Banner Became a Launchpad</div>
+                            <div class="fact-title">Won a Major Invitational While Unsponsored</div>
                             <p class="fact-desc">
-                                Before signing with major organizations—and again during roster transitions in 2024—Omega competed under his self-titled <strong>Team Omega</strong> banner, even capturing 1st place at <em>The World Of Battle: Winter Invitational (2024)</em> while unsponsored.
+                                Between major orgs in 2024, Omega competed under his self-titled <strong>Team Omega</strong> banner and captured <strong>1st place</strong> at <em>The World Of Battle: Winter Invitational (2024)</em> ($9,015 team prize) without a corporate sponsor.
                             </p>
                         </div>
 
@@ -1063,19 +1019,16 @@
                             <div class="fact-number">Fact 06 &bull; Unrivaled Longevity</div>
                             <div class="fact-title">Defied Every "Era Over" Narrative Since 2019</div>
                             <p class="fact-desc">
-                                Across the 2020 game ban, roster splits at Team SouL and Carnival Gaming, and multiple resets, Omega reached the Grand Finals of every major 2026 Indian LAN circuit—closing the year with runner-up finishes at both <strong>BMPS 2026</strong> and <strong>CEGC 2026</strong> (leading going into Match 18).
+                                Across the 2020 ban and multiple roster resets, Omega reached the Grand Finals of every major 2026 Indian circuit—closing the year with runner-up finishes at both <strong>BMPS 2026</strong> and <strong>CEGC 2026</strong> (leading going into the final match).
                             </p>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- TOP A-TIER TOURNAMENT ACHIEVEMENTS & LEADERSHIP LEGACY -->
+                <!-- TOP ACHIEVEMENTS & ANNUAL EARNINGS -->
                 <div class="stats-split">
-
-                    <!-- TOP A-TIER & S-TIER TOURNAMENT ACHIEVEMENTS TABLE -->
                     <div class="glass-card">
-                        <h2 class="section-heading gold-heading">Top A-Tier &amp; Global Achievements</h2>
+                        <h2 class="section-heading gold-heading">Top A-Tier, B-Tier &amp; S-Tier Finishes</h2>
                         <div class="event-table-wrap">
                             <table class="event-table">
                                 <thead>
@@ -1087,27 +1040,27 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>BGMI Masters Series (BGMS) S4 (2025)</td>
+                                        <td>BGMS Season 4 (2025)</td>
                                         <td>K9 Esports</td>
                                         <td class="align-right"><span class="rank-pill champ">1st (A-Tier)</span></td>
                                     </tr>
                                     <tr>
-                                        <td>BGMI Pro Series (BMPS) Season 1 (2022)</td>
+                                        <td>BMPS Season 1 (2022)</td>
                                         <td>Team SouL</td>
                                         <td class="align-right"><span class="rank-pill champ">1st (A-Tier)</span></td>
                                     </tr>
                                     <tr>
-                                        <td>Chennai Esports Global Championship 2026</td>
-                                        <td>Team Outrage</td>
-                                        <td class="align-right"><span class="rank-pill runner">2nd (B-Tier)</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>BGMI Pro Series (BMPS) 2026</td>
+                                        <td>BMPS 2026</td>
                                         <td>Divine Gaming</td>
                                         <td class="align-right"><span class="rank-pill runner">2nd (A-Tier)</span></td>
                                     </tr>
                                     <tr>
-                                        <td>BGMI Showdown (BMSD) 2025</td>
+                                        <td>CEGC 2026</td>
+                                        <td>Team Outrage</td>
+                                        <td class="align-right"><span class="rank-pill runner">2nd (B-Tier)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BMSD 2025</td>
                                         <td>K9 Esports</td>
                                         <td class="align-right"><span class="rank-pill runner">2nd (A-Tier)</span></td>
                                     </tr>
@@ -1127,62 +1080,47 @@
                                         <td class="align-right"><span class="rank-pill runner">3rd (A-Tier)</span></td>
                                     </tr>
                                     <tr>
-                                        <td>BGMI International Cup (BMIC) 2026</td>
+                                        <td>BMIC 2026</td>
                                         <td>Team Outrage</td>
                                         <td class="align-right"><span class="rank-pill">5th (A-Tier)</span></td>
                                     </tr>
                                     <tr>
-                                        <td>PUBG Mobile World Invitational 2022</td>
+                                        <td>PMWI 2022</td>
                                         <td>Team SouL</td>
                                         <td class="align-right"><span class="rank-pill">11th (S-Tier)</span></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p class="table-summary-note">
-                            <strong>Consistent Contender:</strong> Also led Team Outrage to <strong>6th</strong> at BMSD 2026, <strong>9th</strong> at Google Play Arena BGMI 2026, and guided Team SouL to <strong>4th</strong> at Skyesports Championship 5.0 and <strong>5th</strong> at BMPS 2023.
-                        </p>
                     </div>
 
-                    <!-- WHY OMEGA IS THE HEART OF OUTRAGE & HONORS -->
                     <div class="glass-card">
-                        <h2 class="section-heading gold-heading">Leadership Impact &amp; Honors</h2>
-                        <div class="stat-highlight">
-                            <div class="stat-big gold-stat">IGL #1</div>
-                            <div class="stat-sub">
-                                <strong>The Brain Behind Outrage's Firepower</strong><br>
-                                Unlocks NinjaBoi, Slug, Knight &amp; JDGamingYT in late-zone rotations
-                            </div>
-                        </div>
+                        <h2 class="section-heading gold-heading">Tracked Annual Earnings &amp; Honours</h2>
+                        <ul class="year-list gold-list" style="margin-bottom: 16px;">
+                            <li><span>2026 (BMPS 2nd, CEGC 2nd, BMIC 5th)</span><span>$22,020</span></li>
+                            <li><span>2025 (BGMS S4 Champ, BMSD 2nd)</span><span>$28,987</span></li>
+                            <li><span>2024 (Carnival / WSB / Team Omega)</span><span>$7,987</span></li>
+                            <li><span>2023 (Team SouL)</span><span>$9,345</span></li>
+                            <li><span>2022 (BMPS S1 Champ — Career Peak)</span><span>$36,486</span></li>
+                            <li><span>2021 (Chemin Esports)</span><span>$5,119</span></li>
+                            <li><span>2019–2020 (Maximus Alpha / 8Bit)</span><span>$1,142</span></li>
+                        </ul>
                         <ul class="award-list">
                             <li>
-                                <span class="award-event">Chennai Esports Global Championship 2026 (B-Tier)</span>
-                                <span class="award-badge gold-badge">Runners-Up (165 pts) &bull; Led 154–151 Into Final Match ($11,300)</span>
-                            </li>
-                            <li>
-                                <span class="award-event">ESL Snapdragon Pro Series Season 6 (2025 — A-Tier)</span>
+                                <span class="award-event">ESL Snapdragon Pro Series S6 (2025)</span>
                                 <span class="award-badge gold-badge">Finisher #1 &bull; Most WWCD #2 (K9 Esports)</span>
                             </li>
                             <li>
-                                <span class="award-event">BGMI Pro Series (BMPS) Season 1 (2022 — A-Tier)</span>
-                                <span class="award-badge gold-badge">Champions &bull; Most Finishes by Squad &bull; Fan Favorite Team</span>
-                            </li>
-                            <li>
-                                <span class="award-event">Skyesports Championship 5.0 (2023 — A-Tier)</span>
-                                <span class="award-badge gold-badge">Semi-Finals Most WWCDs (Team SouL)</span>
-                            </li>
-                            <li>
-                                <span class="award-event">Tactical Masterclass &amp; Zone Control</span>
-                                <span class="award-badge">Renowned for disciplined edge-to-center rotations, calm clutch calls under pressure, and turning aggressive fraggers into cohesive championship squads.</span>
+                                <span class="award-event">APL Winter Showdown S2 (2023) &amp; Skyesports 5.0 (2023)</span>
+                                <span class="award-badge gold-badge">Most WWCD &bull; Semi-Finals Most WWCDs (Team SouL)</span>
                             </li>
                         </ul>
                     </div>
-
                 </div>
 
-                <!-- OMEGA FULL 2026 TOURNAMENT LOG -->
+                <!-- FULL 2026 LOG -->
                 <div class="glass-card">
-                    <h2 class="section-heading gold-heading">All 2026 Tournament Results</h2>
+                    <h2 class="section-heading gold-heading">Complete 2026 Tournament Calendar</h2>
                     <div class="event-table-wrap">
                         <table class="event-table">
                             <thead>
@@ -1196,89 +1134,22 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Dec 20, 2026</td>
-                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">9th</span></td>
-                                    <td class="align-right">₹50,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 13, 2026</td>
-                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
-                                    <td class="align-right">$11,300</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 8, 2026</td>
-                                    <td>JioBLAST Gully Wars Showdown</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">—</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 29, 2026</td>
-                                    <td>Battlin Open Season 1 - Track 2</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">$258</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 1, 2026</td>
-                                    <td>BGMI International Cup (BMIC) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">5th</span></td>
-                                    <td class="align-right">$6,585</td>
-                                </tr>
-                                <tr>
-                                    <td>Oct 18, 2026</td>
-                                    <td>BGMI Showdown (BMSD) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$4,739</td>
-                                </tr>
-                                <tr>
-                                    <td>Sep 6, 2026</td>
-                                    <td>BGMI Masters Series (BGMS) Season 5</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">14th</span></td>
-                                    <td class="align-right">$1,270</td>
-                                </tr>
-                                <tr>
-                                    <td>Jun 21, 2026</td>
-                                    <td>BGMI Pro Series (BMPS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Divine Gaming</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
-                                    <td class="align-right">$63,606</td>
-                                </tr>
-                                <tr>
-                                    <td>Mar 29, 2026</td>
-                                    <td>BGMI Series (BGIS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$16,881</td>
-                                </tr>
-                                <tr>
-                                    <td>Jan 12, 2026</td>
-                                    <td>Blizzard Battlegrounds</td>
-                                    <td>C-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
-                                    <td class="align-right">$2,216</td>
-                                </tr>
+                                <tr><td>Dec 20, 2026</td><td>Google Play Arena - BGMI 2026 (106 pts, 78 elims, 1 WWCD)</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">9th</span></td><td class="align-right">₹50,000</td></tr>
+                                <tr><td>Dec 13, 2026</td><td>Chennai Esports Global Championship (CEGC) 2026</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill runner">2nd</span></td><td class="align-right">$11,300</td></tr>
+                                <tr><td>Dec 8, 2026</td><td>JioBLAST Gully Wars Showdown</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">—</td></tr>
+                                <tr><td>Nov 29, 2026</td><td>Battlin Open Season 1 - Track 2</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">$258</td></tr>
+                                <tr><td>Nov 1, 2026</td><td>BGMI International Cup (BMIC) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">5th</span></td><td class="align-right">$6,585</td></tr>
+                                <tr><td>Oct 18, 2026</td><td>BGMI Showdown (BMSD) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$4,739</td></tr>
+                                <tr><td>Sep 6, 2026</td><td>BGMI Masters Series (BGMS) Season 5</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">14th</span></td><td class="align-right">$1,270</td></tr>
+                                <tr><td>Jun 21, 2026</td><td>BGMI Pro Series (BMPS) 2026</td><td>A-Tier</td><td>Divine Gaming</td><td class="align-right"><span class="rank-pill runner">2nd</span></td><td class="align-right">$63,606</td></tr>
+                                <tr><td>Mar 29, 2026</td><td>BGMI Series (BGIS) 2026</td><td>A-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$16,881</td></tr>
+                                <tr><td>Jan 12, 2026</td><td>Blizzard Battlegrounds</td><td>C-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill champ">1st</span></td><td class="align-right">$2,216</td></tr>
                             </tbody>
                         </table>
                     </div>
+                    <p class="table-summary-note">
+                        <strong>Sources:</strong> Liquipedia PUBG Mobile Wiki, Krafton India Esports (KIE) Leaderboard, Matchupz (earnings as of Dec 2026).
+                    </p>
                 </div>
 
             </div>
@@ -1288,26 +1159,41 @@
             =========================================== -->
             <div class="player-profile" id="ninjaboi">
 
-                <!-- HERO CARD -->
                 <div class="glass-card player-hero">
                     <span class="player-tag">Assaulter &bull; Team Outrage</span>
                     <h1>Tanjot <span>"NinjaBoi"</span> Singh</h1>
                     <p class="player-bio">
-                        Competed in over 130 published BGMI tournaments across Global Esports, K9 Esports, Divine Gaming, and Team Outrage, carving a reputation as one of Indian esports' deadliest LAN fraggers. Finished 2026 strong with back-to-back Grand Finals runs, capped by a 2nd-place finish at CEGC 2026 and a 9th-place run at Google Play Arena BGMI 2026.
+                        Competed in over 130 published BGMI tournaments across Global Esports, K9 Esports, Divine Gaming, and Team Outrage, carving a reputation as one of Indian esports' deadliest LAN fraggers. Ranked <strong>#4 all-time in Indian BGMI LAN finishes</strong> (928 kills, 1.59 FPM).
                     </p>
+                    <div class="captain-metrics">
+                        <div class="metric-box red-box">
+                            <div class="metric-val">#4 All-Time</div>
+                            <div class="metric-lbl">India LAN Finishes</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">928 Kills</div>
+                            <div class="metric-lbl">585 Tracked LAN Matches</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">1.59 FPM</div>
+                            <div class="metric-lbl">Highest in All-Time Top 10</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">28+ Podiums</div>
+                            <div class="metric-lbl">130+ Tracked Events</div>
+                        </div>
+                    </div>
                     <div class="team-pills">
-                        <span class="team-pill">Global Esports (2023–2024)</span>
-                        <span class="team-pill">K9 Esports (2024–2026)</span>
-                        <span class="team-pill">Divine Gaming (2026)</span>
-                        <span class="team-pill active-team">Team Outrage (Present)</span>
+                        <span class="team-pill">Global Esports (Jul 2023–Oct 2024)</span>
+                        <span class="team-pill">K9 Esports (Nov 2024–Apr 2026)</span>
+                        <span class="team-pill">Divine Gaming (May–Aug 2026)</span>
+                        <span class="team-pill active-team">Team Outrage (Aug 3, 2026–Present)</span>
                     </div>
                 </div>
 
-                <!-- UNKNOWN FACTS SECTION -->
                 <div class="glass-card">
-                    <h2 class="section-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <h2 class="section-heading">Lifetime Unknown &amp; Lesser-Known Facts</h2>
                     <div class="facts-grid">
-
                         <div class="fact-item">
                             <div class="fact-number">Fact 01 &bull; Unmatched Efficiency</div>
                             <div class="fact-title">Highest FPM in the All-Time Top 10</div>
@@ -1315,54 +1201,45 @@
                                 While ranked #4 overall in all-time Indian BGMI LAN finishes (928 kills), NinjaBoi holds the highest Finishes-Per-Match rate (1.59 FPM) among everyone in the Top 10—outpacing players with hundreds more matches played.
                             </p>
                         </div>
-
                         <div class="fact-item">
                             <div class="fact-number">Fact 02 &bull; Triple Crown Sweep</div>
-                            <div class="fact-title">Three Individual Awards in One Event</div>
+                            <div class="fact-title">Three Individual Awards on One Day</div>
                             <p class="fact-desc">
-                                At BGIS 2024 with Global Esports, he didn't just win MVP and Most Finishes—he also swept the <strong>Rampage Award</strong> on the exact same day (June 30, 2024), taking home over $5,398 in solo bonus prizes alone.
+                                At BGIS 2024 with Global Esports (June 30, 2024), he swept <strong>MVP</strong> ($2,999), <strong>Most Finishes</strong> ($1,200), and the <strong>Rampage Award</strong> ($1,200)—taking home ~$5,399 in solo bonus prizes alone.
                             </p>
                         </div>
-
                         <div class="fact-item">
                             <div class="fact-number">Fact 03 &bull; Rapid LAN Scaling</div>
                             <div class="fact-title">Nearly 5x LAN Kill Jump in Three Years</div>
                             <p class="fact-desc">
-                                His LAN output escalated every single season without a dip—jumping from 86 LAN finishes in 2023 to 105 in 2024, tripling to 314 in 2025, and surging to 423 LAN finishes in 2026.
+                                His LAN output escalated every season without a dip—jumping from 86 LAN finishes in 2023 to 105 in 2024, tripling to 314 in 2025, and surging to 423 LAN finishes in 2026.
                             </p>
                         </div>
-
                         <div class="fact-item">
                             <div class="fact-number">Fact 04 &bull; Brief Underdog Stint</div>
                             <div class="fact-title">Played Under "Team Omega" Before K9</div>
                             <p class="fact-desc">
-                                Between leaving Global Esports in October 2024 and officially signing with K9 Esports in November 2024, NinjaBoi briefly competed under the unsponsored banner <strong>Team Omega</strong> in 1M Dynasty and Deepavali BattleMania.
+                                Between leaving Global Esports in October 2024 and officially signing with K9 Esports in November 2024, NinjaBoi briefly competed under the unsponsored <strong>Team Omega</strong> banner in 1M Dynasty and Deepavali BattleMania.
                             </p>
                         </div>
-
                         <div class="fact-item">
                             <div class="fact-number">Fact 05 &bull; Clutch Specialist</div>
                             <div class="fact-title">Official BMPS 2025 Best Clutch Winner</div>
                             <p class="fact-desc">
-                                Beyond pure entry fragging, NinjaBoi proved his late-zone composure by winning the official <strong>Best Clutch</strong> individual award at the Battlegrounds Mobile India Pro Series (BMPS) 2025.
+                                Beyond pure entry fragging, NinjaBoi proved his late-zone composure by winning the official <strong>Best Clutch</strong> award ($583) at BMPS 2025, followed by <strong>Tournament MVP</strong> ($2,253) at BMSD 2025.
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 06 &bull; Podium Consistency</div>
-                            <div class="fact-title">28+ Podiums Across 130+ Tournaments</div>
+                            <div class="fact-number">Fact 06 &bull; Unbreakable Duo</div>
+                            <div class="fact-title">Four Consecutive Organizations With Slug</div>
                             <p class="fact-desc">
-                                Including his runner-up finish at CEGC 2026 (Dec 13, 2026), NinjaBoi continues to sit above a 1-in-5 podium conversion rate across his tracked tournament career.
+                                NinjaBoi and Slug have moved together across four consecutive rosters: Global Esports &rarr; K9 Esports &rarr; Divine Gaming &rarr; Team Outrage.
                             </p>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- INDIVIDUAL FINISHES & AWARDS BREAKDOWN -->
                 <div class="stats-split">
-
-                    <!-- LAN RANKINGS -->
                     <div class="glass-card">
                         <h2 class="section-heading">All-Time LAN Finishes</h2>
                         <div class="stat-highlight">
@@ -1373,150 +1250,44 @@
                             </div>
                         </div>
                         <ul class="year-list">
-                            <li>
-                                <span>2026 LANs (2nd behind Hunterz)</span>
-                                <span>423 Finishes</span>
-                            </li>
-                            <li>
-                                <span>2025 LANs</span>
-                                <span>314 Finishes</span>
-                            </li>
-                            <li>
-                                <span>2024 LANs</span>
-                                <span>105 Finishes</span>
-                            </li>
-                            <li>
-                                <span>2023 LANs</span>
-                                <span>86 Finishes</span>
-                            </li>
+                            <li><span>2026 LANs (2nd behind Hunterz)</span><span>423 Finishes</span></li>
+                            <li><span>2025 LANs</span><span>314 Finishes</span></li>
+                            <li><span>2024 LANs</span><span>105 Finishes</span></li>
+                            <li><span>2023 LANs</span><span>86 Finishes</span></li>
                         </ul>
                     </div>
 
-                    <!-- INDIVIDUAL AWARDS -->
                     <div class="glass-card">
-                        <h2 class="section-heading">Individual Finish Awards</h2>
+                        <h2 class="section-heading">Career Individual Awards &amp; MVPs</h2>
                         <ul class="award-list">
-                            <li>
-                                <span class="award-event">Chennai Esports Global Championship (CEGC) 2026</span>
-                                <span class="award-badge">2nd Place Team &bull; Stage Leader: Best FPM (1.91) &amp; 5x Top Fragger</span>
-                            </li>
-                            <li>
-                                <span class="award-event">BGMI Showdown (BMSD) 2025</span>
-                                <span class="award-badge">Tournament MVP ($2,253)</span>
-                            </li>
-                            <li>
-                                <span class="award-event">BMPS 2025</span>
-                                <span class="award-badge">Best Clutch Award ($583)</span>
-                            </li>
-                            <li>
-                                <span class="award-event">ESL Snapdragon Pro Series Season 6 (2025)</span>
-                                <span class="award-badge">#1 Finisher &bull; Most WWCD #2</span>
-                            </li>
-                            <li>
-                                <span class="award-event">BGIS 2024</span>
-                                <span class="award-badge">Most Finishes &bull; Rampage Award &bull; Tournament MVP</span>
-                            </li>
+                            <li><span class="award-event">CEGC 2026 (B-Tier)</span><span class="award-badge">2nd Place Team &bull; Stage Leader: 1.91 FPM &amp; 5x Top Fragger</span></li>
+                            <li><span class="award-event">BGMI Showdown (BMSD) 2025</span><span class="award-badge">Tournament MVP ($2,253)</span></li>
+                            <li><span class="award-event">BMPS 2025</span><span class="award-badge">Best Clutch Award ($583)</span></li>
+                            <li><span class="award-event">ESL Snapdragon Pro Series S6 (2025)</span><span class="award-badge">Finisher #1 ($139) &bull; Most WWCD #2 ($69)</span></li>
+                            <li><span class="award-event">BGIS 2024 (Triple Crown)</span><span class="award-badge">MVP ($2,999) &bull; Most Finishes ($1,200) &bull; Rampage ($1,200)</span></li>
+                            <li><span class="award-event">Skyesports Mobile Open 2024</span><span class="award-badge">1st Place ($5,992) &bull; MVP ($120) &bull; Most WWCD ($36)</span></li>
                         </ul>
                     </div>
-
                 </div>
 
-                <!-- NINJABOI FULL 2026 TOURNAMENT LOG -->
                 <div class="glass-card">
-                    <h2 class="section-heading">All 2026 Tournament Results</h2>
+                    <h2 class="section-heading">Complete 2026 Tournament Calendar</h2>
                     <div class="event-table-wrap">
                         <table class="event-table">
                             <thead>
-                                <tr>
-                                    <th>Date (2026)</th>
-                                    <th>Tournament</th>
-                                    <th>Tier</th>
-                                    <th>Team</th>
-                                    <th class="align-right">Finish</th>
-                                    <th class="align-right">Prize</th>
-                                </tr>
+                                <tr><th>Date (2026)</th><th>Tournament</th><th>Tier</th><th>Team</th><th class="align-right">Finish</th><th class="align-right">Prize</th></tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Dec 20, 2026</td>
-                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">9th</span></td>
-                                    <td class="align-right">₹50,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 13, 2026</td>
-                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
-                                    <td class="align-right">$11,300</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 8, 2026</td>
-                                    <td>JioBLAST Gully Wars Showdown</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">—</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 29, 2026</td>
-                                    <td>Battlin Open Season 1 - Track 2</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">$258</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 1, 2026</td>
-                                    <td>BGMI International Cup (BMIC) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">5th</span></td>
-                                    <td class="align-right">$6,585</td>
-                                </tr>
-                                <tr>
-                                    <td>Oct 18, 2026</td>
-                                    <td>BGMI Showdown (BMSD) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$4,739</td>
-                                </tr>
-                                <tr>
-                                    <td>Sep 6, 2026</td>
-                                    <td>BGMI Masters Series (BGMS) Season 5</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">14th</span></td>
-                                    <td class="align-right">$1,270</td>
-                                </tr>
-                                <tr>
-                                    <td>Jun 21, 2026</td>
-                                    <td>BGMI Pro Series (BMPS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Divine Gaming</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
-                                    <td class="align-right">$63,606</td>
-                                </tr>
-                                <tr>
-                                    <td>Mar 29, 2026</td>
-                                    <td>BGMI Series (BGIS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$16,881</td>
-                                </tr>
-                                <tr>
-                                    <td>Jan 12, 2026</td>
-                                    <td>Blizzard Battlegrounds</td>
-                                    <td>C-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
-                                    <td class="align-right">$2,216</td>
-                                </tr>
+                                <tr><td>Dec 20, 2026</td><td>Google Play Arena - BGMI 2026 (106 pts)</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">9th</span></td><td class="align-right">₹50,000</td></tr>
+                                <tr><td>Dec 13, 2026</td><td>Chennai Esports Global Championship (CEGC) 2026</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill runner">2nd</span></td><td class="align-right">$11,300</td></tr>
+                                <tr><td>Dec 8, 2026</td><td>JioBLAST Gully Wars Showdown</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">—</td></tr>
+                                <tr><td>Nov 29, 2026</td><td>Battlin Open Season 1 - Track 2</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">$258</td></tr>
+                                <tr><td>Nov 1, 2026</td><td>BGMI International Cup (BMIC) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">5th</span></td><td class="align-right">$6,585</td></tr>
+                                <tr><td>Oct 18, 2026</td><td>BGMI Showdown (BMSD) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$4,739</td></tr>
+                                <tr><td>Sep 6, 2026</td><td>BGMI Masters Series (BGMS) Season 5</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">14th</span></td><td class="align-right">$1,270</td></tr>
+                                <tr><td>Jun 21, 2026</td><td>BGMI Pro Series (BMPS) 2026</td><td>A-Tier</td><td>Divine Gaming</td><td class="align-right"><span class="rank-pill runner">2nd</span></td><td class="align-right">$63,606</td></tr>
+                                <tr><td>Mar 29, 2026</td><td>BGMI Series (BGIS) 2026</td><td>A-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$16,881</td></tr>
+                                <tr><td>Jan 12, 2026</td><td>Blizzard Battlegrounds</td><td>C-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill champ">1st</span></td><td class="align-right">$2,216</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1529,82 +1300,88 @@
             =========================================== -->
             <div class="player-profile" id="slug">
 
-                <!-- HERO CARD -->
                 <div class="glass-card player-hero">
-                    <span class="player-tag">Assaulter &bull; Team Outrage</span>
+                    <span class="player-tag">Assaulter &bull; BMPS 2026 Finals MVP &bull; Team Outrage</span>
                     <h1>Raghuraj <span>"Slug"</span> Singh</h1>
                     <p class="player-bio">
-                        Playing as an assaulter for Team Outrage alongside Omega, NinjaBoi, and Knight, Slug has competed across Team iNSANE, Global Esports, K9 Esports, Divine Gaming, and Team Outrage—cementing his place among India's top 15 all-time LAN fraggers while earning BMPS 2026 Finals MVP and closing the year with a 2nd-place run at CEGC 2026.
+                        Playing as an assaulter for Team Outrage alongside Omega, NinjaBoi, and Knight, Slug has competed across Team iNSANE, Global Esports, K9 Esports, Divine Gaming, and Team Outrage—cementing his place at <strong>#14 all-time in Indian BGMI LAN finishes</strong> (723 kills, 1.31 FPM) and capturing <strong>BMPS 2026 Finals MVP</strong>.
                     </p>
+                    <div class="captain-metrics">
+                        <div class="metric-box red-box">
+                            <div class="metric-val">#14 All-Time</div>
+                            <div class="metric-lbl">India LAN Finishes</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">723 Kills</div>
+                            <div class="metric-lbl">553 Tracked LAN Matches</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">1.31 FPM</div>
+                            <div class="metric-lbl">Career LAN Average</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">Finals MVP</div>
+                            <div class="metric-lbl">BMPS 2026 ($2,120)</div>
+                        </div>
+                    </div>
                     <div class="team-pills">
-                        <span class="team-pill">Team iNSANE</span>
-                        <span class="team-pill">Global Esports</span>
-                        <span class="team-pill">K9 Esports</span>
-                        <span class="team-pill">Divine Gaming</span>
-                        <span class="team-pill active-team">Team Outrage (Present)</span>
+                        <span class="team-pill">Team iNSANE (Mar–Nov 2023)</span>
+                        <span class="team-pill">Global Esports (Nov 2023–Oct 2024)</span>
+                        <span class="team-pill">K9 Esports (Nov 2024–Apr 2026)</span>
+                        <span class="team-pill">Divine Gaming (May–Aug 2026)</span>
+                        <span class="team-pill active-team">Team Outrage (Aug 3, 2026–Present)</span>
                     </div>
                 </div>
 
-                <!-- UNKNOWN FACTS SECTION -->
                 <div class="glass-card">
-                    <h2 class="section-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <h2 class="section-heading">Lifetime Unknown &amp; Lesser-Known Facts</h2>
                     <div class="facts-grid">
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 01 &bull; Unbreakable Core</div>
+                            <div class="fact-number">Fact 01 &bull; Interim Tag Award</div>
+                            <div class="fact-title">Won "Man Of The Maps" Under the Bosan Tag</div>
+                            <p class="fact-desc">
+                                In May 2024 at <em>Titans Rising</em>, Slug captured the <strong>Man Of The Maps</strong> individual award ($119) while competing under the interim <strong>Team Bosan (Bosan)</strong> tag—a rare lesser-known line on his Liquipedia record.
+                            </p>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 02 &bull; Unbreakable Core</div>
                             <div class="fact-title">Four Straight Orgs With NinjaBoi</div>
                             <p class="fact-desc">
-                                Slug and NinjaBoi form one of BGMI's longest-running assaulter duos—having moved together across four consecutive rosters: Global Esports, K9 Esports, Divine Gaming, and now Team Outrage.
+                                Slug and NinjaBoi form one of BGMI's longest-running assaulter duos—moving together across Global Esports, K9 Esports, Divine Gaming, and Team Outrage.
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 02 &bull; Shared Crown</div>
-                            <div class="fact-title">Tied #1 Finisher at ESL Snapdragon S6</div>
+                            <div class="fact-number">Fact 03 &bull; Shared Crown</div>
+                            <div class="fact-title">Matched #1 Finisher at ESL Snapdragon S6</div>
                             <p class="fact-desc">
-                                At ESL Snapdragon Pro Series Season 6 (2025), Slug matched teammate NinjaBoi to finish as <strong>Finisher #1</strong> while also earning the <strong>Most WWCD #2</strong> individual recognition in the same event.
+                                At ESL Snapdragon Pro Series Season 6 (2025), Slug earned <strong>Finisher #1</strong> ($139) and <strong>Most WWCD #2</strong> ($69) alongside his K9 Esports core.
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 03 &bull; 82% Career LAN Output</div>
-                            <div class="fact-title">Over Four-Fifths of LAN Kills in Two Years</div>
+                            <div class="fact-number">Fact 04 &bull; 82% Career LAN Output</div>
+                            <div class="fact-title">Over Four-Fifths of LAN Kills in 2025–2026</div>
                             <p class="fact-desc">
-                                Out of his 723 all-time LAN finishes, 597 kills (over 82%) came during his 2025–2026 surge (274 in 2025 and 323 in 2026), jumping more than 7x from his 45 LAN finishes in 2023.
+                                Out of his 723 all-time LAN finishes, 597 kills (over 82%) came during 2025–2026 (274 in 2025 and 323 in 2026)—a 7x+ leap over his 45 LAN finishes in 2023.
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 04 &bull; Knockout Specialist</div>
+                            <div class="fact-number">Fact 05 &bull; Knockout Specialist</div>
                             <div class="fact-title">Back-to-Back Elimination Stage MVPs</div>
                             <p class="fact-desc">
-                                Before claiming major finals hardware, Slug built a reputation for thriving under elimination pressure—winning <strong>Semi-Finals MVP</strong> at Upthrust Challengers Showdown S2 and <strong>Eliminator Week MVP</strong> at Upthrust India Rising in 2024.
+                                Before claiming major finals hardware, Slug won <strong>Semi-Finals MVP</strong> ($301) at Upthrust Challengers Showdown S2 and <strong>Eliminator Week MVP</strong> ($240) at Upthrust India Rising in 2024.
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 05 &bull; Top-15 LAN Club</div>
-                            <div class="fact-title">#14 All-Time LAN Finisher in India</div>
+                            <div class="fact-number">Fact 06 &bull; Grand Finals Peaker</div>
+                            <div class="fact-title">Crowned BMPS 2026 Finals MVP ($2,120)</div>
                             <p class="fact-desc">
-                                With 723 finishes across 553 LAN matches (1.31 FPM), Slug sits at #14 in Indian BGMI LAN history—giving Team Outrage two active Top-15 all-time LAN fraggers on the same starting roster.
+                                On Indian BGMI's biggest 2026 stage, Slug captured the <strong>BMPS 2026 Finals MVP</strong> award after leading Divine Gaming to 2nd place overall.
                             </p>
                         </div>
-
-                        <div class="fact-item">
-                            <div class="fact-number">Fact 06 &bull; Finals Peaker</div>
-                            <div class="fact-title">Crowned BMPS 2026 Finals MVP</div>
-                            <p class="fact-desc">
-                                Delivering his biggest career individual accolade on the grandest stage, Slug captured the <strong>BMPS 2026 Finals MVP</strong> award ($2,120) after leading Divine Gaming to a runner-up finish in the championship lobby.
-                            </p>
-                        </div>
-
                     </div>
                 </div>
 
-                <!-- INDIVIDUAL FINISHES & AWARDS BREAKDOWN -->
                 <div class="stats-split">
-
-                    <!-- LAN RANKINGS -->
                     <div class="glass-card">
                         <h2 class="section-heading">All-Time LAN Finishes</h2>
                         <div class="stat-highlight">
@@ -1615,146 +1392,43 @@
                             </div>
                         </div>
                         <ul class="year-list">
-                            <li>
-                                <span>2026 LANs</span>
-                                <span>323 Finishes</span>
-                            </li>
-                            <li>
-                                <span>2025 LANs</span>
-                                <span>274 Finishes</span>
-                            </li>
-                            <li>
-                                <span>2024 LANs</span>
-                                <span>81 Finishes</span>
-                            </li>
-                            <li>
-                                <span>2023 LANs</span>
-                                <span>45 Finishes</span>
-                            </li>
+                            <li><span>2026 LANs</span><span>323 Finishes</span></li>
+                            <li><span>2025 LANs</span><span>274 Finishes</span></li>
+                            <li><span>2024 LANs</span><span>81 Finishes</span></li>
+                            <li><span>2023 LANs</span><span>45 Finishes</span></li>
                         </ul>
                     </div>
 
-                    <!-- INDIVIDUAL AWARDS -->
                     <div class="glass-card">
-                        <h2 class="section-heading">Individual Finish &amp; MVP Awards</h2>
+                        <h2 class="section-heading">Career Individual Awards &amp; MVPs</h2>
                         <ul class="award-list">
-                            <li>
-                                <span class="award-event">BGMI Pro Series (BMPS) 2026</span>
-                                <span class="award-badge">Finals MVP ($2,120)</span>
-                            </li>
-                            <li>
-                                <span class="award-event">ESL Snapdragon Pro Series Season 6 (2025)</span>
-                                <span class="award-badge">Finisher #1 &bull; Most WWCD #2</span>
-                            </li>
-                            <li>
-                                <span class="award-event">Upthrust Esports Challengers Showdown S2 (2024)</span>
-                                <span class="award-badge">Semi-Finals MVP</span>
-                            </li>
-                            <li>
-                                <span class="award-event">Upthrust Esports India Rising (2024)</span>
-                                <span class="award-badge">Eliminator Week MVP</span>
-                            </li>
+                            <li><span class="award-event">BGMI Pro Series (BMPS) 2026</span><span class="award-badge">Finals MVP ($2,120)</span></li>
+                            <li><span class="award-event">ESL Snapdragon Pro Series S6 (2025)</span><span class="award-badge">Finisher #1 ($139) &bull; Most WWCD #2 ($69)</span></li>
+                            <li><span class="award-event">Titans Rising (May 2024 — Team Bosan)</span><span class="award-badge">Man Of The Maps ($119)</span></li>
+                            <li><span class="award-event">Upthrust Challengers Showdown S2 (2024)</span><span class="award-badge">Semi-Finals MVP ($301)</span></li>
+                            <li><span class="award-event">Upthrust India Rising (2024)</span><span class="award-badge">Eliminator Week MVP ($240)</span></li>
                         </ul>
                     </div>
-
                 </div>
 
-                <!-- SLUG FULL 2026 TOURNAMENT LOG -->
                 <div class="glass-card">
-                    <h2 class="section-heading">All 2026 Tournament Results</h2>
+                    <h2 class="section-heading">Complete 2026 Tournament Calendar</h2>
                     <div class="event-table-wrap">
                         <table class="event-table">
                             <thead>
-                                <tr>
-                                    <th>Date (2026)</th>
-                                    <th>Tournament</th>
-                                    <th>Tier</th>
-                                    <th>Team</th>
-                                    <th class="align-right">Finish</th>
-                                    <th class="align-right">Prize</th>
-                                </tr>
+                                <tr><th>Date (2026)</th><th>Tournament</th><th>Tier</th><th>Team</th><th class="align-right">Finish</th><th class="align-right">Prize</th></tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Dec 20, 2026</td>
-                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">9th</span></td>
-                                    <td class="align-right">₹50,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 13, 2026</td>
-                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
-                                    <td class="align-right">$11,300</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 8, 2026</td>
-                                    <td>JioBLAST Gully Wars Showdown</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">—</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 29, 2026</td>
-                                    <td>Battlin Open Season 1 - Track 2</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">$258</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 1, 2026</td>
-                                    <td>BGMI International Cup (BMIC) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">5th</span></td>
-                                    <td class="align-right">$6,585</td>
-                                </tr>
-                                <tr>
-                                    <td>Oct 18, 2026</td>
-                                    <td>BGMI Showdown (BMSD) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$4,739</td>
-                                </tr>
-                                <tr>
-                                    <td>Sep 6, 2026</td>
-                                    <td>BGMI Masters Series (BGMS) Season 5</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">14th</span></td>
-                                    <td class="align-right">$1,270</td>
-                                </tr>
-                                <tr>
-                                    <td>Jun 21, 2026</td>
-                                    <td>BGMI Pro Series (BMPS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Divine Gaming</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd (MVP)</span></td>
-                                    <td class="align-right">$63,606</td>
-                                </tr>
-                                <tr>
-                                    <td>Mar 29, 2026</td>
-                                    <td>BGMI Series (BGIS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$16,881</td>
-                                </tr>
-                                <tr>
-                                    <td>Jan 12, 2026</td>
-                                    <td>Blizzard Battlegrounds</td>
-                                    <td>C-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
-                                    <td class="align-right">$2,216</td>
-                                </tr>
+                                <tr><td>Dec 20, 2026</td><td>Google Play Arena - BGMI 2026 (106 pts)</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">9th</span></td><td class="align-right">₹50,000</td></tr>
+                                <tr><td>Dec 13, 2026</td><td>Chennai Esports Global Championship (CEGC) 2026</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill runner">2nd</span></td><td class="align-right">$11,300</td></tr>
+                                <tr><td>Dec 8, 2026</td><td>JioBLAST Gully Wars Showdown</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">—</td></tr>
+                                <tr><td>Nov 29, 2026</td><td>Battlin Open Season 1 - Track 2</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">$258</td></tr>
+                                <tr><td>Nov 1, 2026</td><td>BGMI International Cup (BMIC) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">5th</span></td><td class="align-right">$6,585</td></tr>
+                                <tr><td>Oct 18, 2026</td><td>BGMI Showdown (BMSD) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$4,739</td></tr>
+                                <tr><td>Sep 6, 2026</td><td>BGMI Masters Series (BGMS) Season 5</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">14th</span></td><td class="align-right">$1,270</td></tr>
+                                <tr><td>Jun 21, 2026</td><td>BGMI Pro Series (BMPS) 2026</td><td>A-Tier</td><td>Divine Gaming</td><td class="align-right"><span class="rank-pill runner">2nd (MVP)</span></td><td class="align-right">$63,606</td></tr>
+                                <tr><td>Mar 29, 2026</td><td>BGMI Series (BGIS) 2026</td><td>A-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$16,881</td></tr>
+                                <tr><td>Jan 12, 2026</td><td>Blizzard Battlegrounds</td><td>C-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill champ">1st</span></td><td class="align-right">$2,216</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1767,84 +1441,90 @@
             =========================================== -->
             <div class="player-profile" id="knight">
 
-                <!-- HERO CARD -->
                 <div class="glass-card player-hero">
                     <span class="player-tag">Assaulter &bull; CEGC 2026 Finals MVP &bull; Team Outrage</span>
                     <h1>Tanmay <span>"Knight"</span> Sipahiya</h1>
                     <p class="player-bio">
-                        Playing as an assaulter for Team Outrage alongside Omega, NinjaBoi, Slug, and JDGamingYT, Knight broke into Tier-1 BGMI in 2025 and exploded in 2026 across K9 Esports, Divine Gaming, and Team Outrage—capping his breakout season by winning <strong>CEGC 2026 Finals MVP</strong> (46 finishes).
+                        Breaking into Tier-1 BGMI in 2025, Knight exploded in 2026 across K9 Esports, Divine Gaming, and Team Outrage—cracking India's All-Time Top 45 LAN finishers in just two seasons and capping the year by winning <strong>CEGC 2026 Finals MVP</strong> with <strong>46 eliminations</strong> (17 ahead of runner-up Admino's 29).
                     </p>
+                    <div class="captain-metrics">
+                        <div class="metric-box red-box">
+                            <div class="metric-val">#44 All-Time</div>
+                            <div class="metric-lbl">India LAN Finishes</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">440+ Kills</div>
+                            <div class="metric-lbl">368+ Tracked LAN Matches</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">46 Finishes</div>
+                            <div class="metric-lbl">CEGC 2026 Finals MVP</div>
+                        </div>
+                        <div class="metric-box red-box">
+                            <div class="metric-val">1.46 FPM</div>
+                            <div class="metric-lbl">2026 Domestic Majors Avg</div>
+                        </div>
+                    </div>
                     <div class="team-pills">
-                        <span class="team-pill">Team H4K</span>
-                        <span class="team-pill">NoNx Esports</span>
-                        <span class="team-pill">K9 Esports</span>
-                        <span class="team-pill">Divine Gaming</span>
-                        <span class="team-pill active-team">Team Outrage (Present)</span>
+                        <span class="team-pill">Team H4K (Jan–Sep 2025)</span>
+                        <span class="team-pill">NoNx Esports (Nov–Dec 2025)</span>
+                        <span class="team-pill">K9 Esports (Dec 2025–Apr 2026)</span>
+                        <span class="team-pill">Divine Gaming (May–Aug 2026)</span>
+                        <span class="team-pill active-team">Team Outrage (Aug 3, 2026–Present)</span>
                     </div>
                 </div>
 
-                <!-- UNKNOWN FACTS SECTION -->
                 <div class="glass-card">
-                    <h2 class="section-heading">Unknown &amp; Lesser-Known Facts</h2>
+                    <h2 class="section-heading">Lifetime Unknown &amp; Lesser-Known Facts</h2>
                     <div class="facts-grid">
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 01 &bull; Rapid Top-45 Entry</div>
+                            <div class="fact-number">Fact 01 &bull; Dominant MVP Gap</div>
+                            <div class="fact-title">Won CEGC 2026 Finals MVP by 17 Kills</div>
+                            <p class="fact-desc">
+                                Knight didn't just win <strong>CEGC 2026 Finals MVP</strong>—he led the Grand Finals lobby with <strong>46 eliminations</strong>, a massive <strong>17-kill margin</strong> ahead of GodLike Esports' Admino (29 finishes).
+                            </p>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 02 &bull; 12-Month Ascent</div>
+                            <div class="fact-title">From 16th at BGIS 2025 to CEGC 2026 MVP</div>
+                            <p class="fact-desc">
+                                Knight jumped from a 16th-place finish at BGIS 2025 (Hades, $7,144) to winning <strong>OneGame Pro Championship S3</strong> (Dec 2025), <strong>Blizzard Battlegrounds</strong> (Jan 2026), finishing <strong>2nd at BMPS 2026</strong>, and capturing <strong>CEGC 2026 Finals MVP</strong> within a year.
+                            </p>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-number">Fact 03 &bull; Rapid Top-45 Entry</div>
                             <div class="fact-title">All-Time #44 LAN Rank in Just Two Seasons</div>
                             <p class="fact-desc">
-                                Despite only breaking into Tier-1 BGMI in 2025, Knight has already racked up 440+ LAN finishes (1.20 FPM career LAN pace)—cracking India's All-Time Top 45 LAN leaderboard faster than almost any newcomer of his generation.
+                                After debuting in Tier-1 BGMI in 2025, Knight has already logged 440+ LAN finishes (1.20 career FPM)—cracking India's All-Time Top 45 LAN leaderboard faster than almost any peer of his generation.
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 02 &bull; 3.78x Sophomore Explosion</div>
+                            <div class="fact-number">Fact 04 &bull; 3.78x Sophomore Explosion</div>
                             <div class="fact-title">79%+ of Career LAN Kills Came in 2026</div>
                             <p class="fact-desc">
-                                After posting 92 LAN finishes during his 2025 rookie Tier-1 year, Knight nearly quadrupled his LAN output in 2026 (348+ tracked finishes)—accounting for the overwhelming majority of his all-time LAN tally.
+                                After posting 92 LAN finishes in 2025, Knight nearly quadrupled his LAN output in 2026 (348+ tracked finishes).
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 03 &bull; Ironclad Domestic Floor</div>
+                            <div class="fact-number">Fact 05 &bull; Ironclad Domestic Floor</div>
                             <div class="fact-title">Never Below 1.38 FPM in Any 2026 Domestic Major</div>
                             <p class="fact-desc">
-                                Across 266 tracked major 2026 tournament matches (388 finishes at 1.46 FPM), Knight never dipped below a 1.38 FPM average in a single Indian domestic major—spanning BGIS, BMPS, BGMS, BMSD, and CEGC.
+                                Across 266 tracked major 2026 matches (388 finishes at 1.46 FPM), Knight never dipped below a 1.38 FPM average in a single Indian domestic major (BGIS, BMPS, BGMS, BMSD, CEGC).
                             </p>
                         </div>
-
                         <div class="fact-item">
-                            <div class="fact-number">Fact 04 &bull; Marathon Fragging</div>
+                            <div class="fact-number">Fact 06 &bull; Marathon Fragging</div>
                             <div class="fact-title">263 Finishes Across BGMS &amp; BMSD 2026 Alone</div>
                             <p class="fact-desc">
-                                In two high-volume 2026 tournaments—BGMI Masters Series (153 finishes in 106 matches) and BGMI Showdown (110 finishes in 70 matches at 1.57 FPM)—Knight delivered 263 kills in 176 games.
+                                Between BGMI Masters Series (153 finishes in 106 matches) and BGMI Showdown (110 finishes in 70 matches at 1.57 FPM), Knight delivered 263 kills in 176 games.
                             </p>
                         </div>
-
-                        <div class="fact-item">
-                            <div class="fact-number">Fact 05 &bull; Grand Finals Breakthrough</div>
-                            <div class="fact-title">Crowned CEGC 2026 Finals MVP (46 Finishes)</div>
-                            <p class="fact-desc">
-                                Converting his hot early-tournament 1.58 FPM pace into hardware, Knight finished the Chennai Esports Global Championship (CEGC) 2026 as <strong>Finals MVP</strong> with 46 finishes while leading Team Outrage to 2nd place.
-                            </p>
-                        </div>
-
-                        <div class="fact-item">
-                            <div class="fact-number">Fact 06 &bull; Three-Org Core</div>
-                            <div class="fact-title">Teamed With NinjaBoi &amp; Slug Across Three Banners</div>
-                            <p class="fact-desc">
-                                Following early stints with Team H4K and NoNx Esports, Knight linked up with NinjaBoi and Slug at K9 Esports, carried the core through Divine Gaming, and reunited under Team Outrage.
-                            </p>
-                        </div>
-
                     </div>
                 </div>
 
-                <!-- INDIVIDUAL FINISHES & 2026 MAJOR BREAKDOWN -->
                 <div class="stats-split">
-
-                    <!-- LAN RANKINGS -->
                     <div class="glass-card">
-                        <h2 class="section-heading">All-Time LAN Finishes &amp; 2026 MVP</h2>
+                        <h2 class="section-heading">All-Time LAN Finishes &amp; Awards</h2>
                         <div class="stat-highlight">
                             <div class="stat-big">#44</div>
                             <div class="stat-sub">
@@ -1852,174 +1532,54 @@
                                 <strong>CEGC 2026 Finals MVP</strong> (46 Finishes)
                             </div>
                         </div>
-                        <ul class="year-list">
-                            <li>
-                                <span>2026 LANs (Breakout Year)</span>
-                                <span>348+ Finishes</span>
-                            </li>
-                            <li>
-                                <span>2025 LANs (Tier-1 Debut Year)</span>
-                                <span>92 Finishes</span>
-                            </li>
+                        <ul class="year-list" style="margin-bottom: 14px;">
+                            <li><span>2026 LANs (Breakout Year)</span><span>348+ Finishes</span></li>
+                            <li><span>2025 LANs (Tier-1 Debut Year)</span><span>92 Finishes</span></li>
+                        </ul>
+                        <ul class="award-list">
+                            <li><span class="award-event">CEGC 2026 (B-Tier)</span><span class="award-badge">Finals MVP — 46 Eliminations (17 ahead of Admino)</span></li>
+                            <li><span class="award-event">OneGame Pro Championship S3 (Dec 2025)</span><span class="award-badge">1st Place ($2,233 — K9 Esports)</span></li>
                         </ul>
                     </div>
 
-                    <!-- 2026 MAJOR EVENTS TABLE -->
                     <div class="glass-card">
-                        <h2 class="section-heading">2026 Official &amp; Major Event Stats</h2>
+                        <h2 class="section-heading">2026 Major Event Stats</h2>
                         <div class="event-table-wrap">
                             <table class="event-table">
                                 <thead>
-                                    <tr>
-                                        <th>2026 Event</th>
-                                        <th class="align-right">Finishes</th>
-                                        <th class="align-right">Matches</th>
-                                        <th class="align-right">FPM</th>
-                                    </tr>
+                                    <tr><th>2026 Event</th><th class="align-right">Finishes</th><th class="align-right">Matches</th><th class="align-right">FPM</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>CEGC 2026 Finals (MVP)</td>
-                                        <td class="align-right">46</td>
-                                        <td class="align-right">—</td>
-                                        <td class="align-right"><span class="rank-pill champ">MVP</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>BGMI Showdown (BMSD) 2026</td>
-                                        <td class="align-right">110</td>
-                                        <td class="align-right">70</td>
-                                        <td class="align-right"><span class="fpm-pill">1.57</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>BGMI Masters Series (BGMS) 2026</td>
-                                        <td class="align-right">153</td>
-                                        <td class="align-right">106</td>
-                                        <td class="align-right"><span class="fpm-pill">1.44</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>BGMI India Series (BGIS) 2026</td>
-                                        <td class="align-right">26</td>
-                                        <td class="align-right">18</td>
-                                        <td class="align-right"><span class="fpm-pill">1.44</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>BGMI Pro Series (BMPS) 2026</td>
-                                        <td class="align-right">58</td>
-                                        <td class="align-right">42</td>
-                                        <td class="align-right"><span class="fpm-pill">1.38</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>BGMI International Cup (BMIC) 2026</td>
-                                        <td class="align-right">22</td>
-                                        <td class="align-right">18</td>
-                                        <td class="align-right"><span class="fpm-pill">1.22</span></td>
-                                    </tr>
+                                    <tr><td>CEGC 2026 Finals (MVP)</td><td class="align-right">46</td><td class="align-right">—</td><td class="align-right"><span class="rank-pill champ">MVP</span></td></tr>
+                                    <tr><td>BGMI Showdown (BMSD) 2026</td><td class="align-right">110</td><td class="align-right">70</td><td class="align-right"><span class="fpm-pill">1.57</span></td></tr>
+                                    <tr><td>BGMI Masters Series (BGMS) 2026</td><td class="align-right">153</td><td class="align-right">106</td><td class="align-right"><span class="fpm-pill">1.44</span></td></tr>
+                                    <tr><td>BGMI India Series (BGIS) 2026</td><td class="align-right">26</td><td class="align-right">18</td><td class="align-right"><span class="fpm-pill">1.44</span></td></tr>
+                                    <tr><td>BGMI Pro Series (BMPS) 2026</td><td class="align-right">58</td><td class="align-right">42</td><td class="align-right"><span class="fpm-pill">1.38</span></td></tr>
+                                    <tr><td>BGMI International Cup (BMIC) 2026</td><td class="align-right">22</td><td class="align-right">18</td><td class="align-right"><span class="fpm-pill">1.22</span></td></tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p class="table-summary-note">
-                            <strong>CEGC 2026 Note:</strong> Knight opened CEGC 2026 on a 1.58 FPM pace (19 finishes in 12 matches) and finished the Grand Finals with <strong>46 finishes</strong> to earn <strong>Finals MVP</strong>.
-                        </p>
                     </div>
-
                 </div>
 
-                <!-- KNIGHT FULL 2026 TOURNAMENT LOG -->
                 <div class="glass-card">
-                    <h2 class="section-heading">All 2026 Tournament Results</h2>
+                    <h2 class="section-heading">Complete 2026 Tournament Calendar</h2>
                     <div class="event-table-wrap">
                         <table class="event-table">
                             <thead>
-                                <tr>
-                                    <th>Date (2026)</th>
-                                    <th>Tournament</th>
-                                    <th>Tier</th>
-                                    <th>Team</th>
-                                    <th class="align-right">Finish</th>
-                                    <th class="align-right">Prize</th>
-                                </tr>
+                                <tr><th>Date (2026)</th><th>Tournament</th><th>Tier</th><th>Team</th><th class="align-right">Finish</th><th class="align-right">Prize</th></tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Dec 20, 2026</td>
-                                    <td>Google Play Arena - BGMI 2026 (106 pts)</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">9th</span></td>
-                                    <td class="align-right">₹50,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 13, 2026</td>
-                                    <td>Chennai Esports Global Championship (CEGC) 2026</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd (MVP)</span></td>
-                                    <td class="align-right">$11,300</td>
-                                </tr>
-                                <tr>
-                                    <td>Dec 8, 2026</td>
-                                    <td>JioBLAST Gully Wars Showdown</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">—</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 29, 2026</td>
-                                    <td>Battlin Open Season 1 - Track 2</td>
-                                    <td>B-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">10th</span></td>
-                                    <td class="align-right">$258</td>
-                                </tr>
-                                <tr>
-                                    <td>Nov 1, 2026</td>
-                                    <td>BGMI International Cup (BMIC) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">5th</span></td>
-                                    <td class="align-right">$6,585</td>
-                                </tr>
-                                <tr>
-                                    <td>Oct 18, 2026</td>
-                                    <td>BGMI Showdown (BMSD) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$4,739</td>
-                                </tr>
-                                <tr>
-                                    <td>Sep 6, 2026</td>
-                                    <td>BGMI Masters Series (BGMS) Season 5</td>
-                                    <td>A-Tier</td>
-                                    <td>Team Outrage</td>
-                                    <td class="align-right"><span class="rank-pill">14th</span></td>
-                                    <td class="align-right">$1,270</td>
-                                </tr>
-                                <tr>
-                                    <td>Jun 21, 2026</td>
-                                    <td>BGMI Pro Series (BMPS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>Divine Gaming</td>
-                                    <td class="align-right"><span class="rank-pill runner">2nd</span></td>
-                                    <td class="align-right">$63,606</td>
-                                </tr>
-                                <tr>
-                                    <td>Mar 29, 2026</td>
-                                    <td>BGMI Series (BGIS) 2026</td>
-                                    <td>A-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill">6th</span></td>
-                                    <td class="align-right">$16,881</td>
-                                </tr>
-                                <tr>
-                                    <td>Jan 12, 2026</td>
-                                    <td>Blizzard Battlegrounds</td>
-                                    <td>C-Tier</td>
-                                    <td>K9 Esports</td>
-                                    <td class="align-right"><span class="rank-pill champ">1st</span></td>
-                                    <td class="align-right">$2,216</td>
-                                </tr>
+                                <tr><td>Dec 20, 2026</td><td>Google Play Arena - BGMI 2026 (106 pts)</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">9th</span></td><td class="align-right">₹50,000</td></tr>
+                                <tr><td>Dec 13, 2026</td><td>Chennai Esports Global Championship (CEGC) 2026</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill runner">2nd (MVP)</span></td><td class="align-right">$11,300</td></tr>
+                                <tr><td>Dec 8, 2026</td><td>JioBLAST Gully Wars Showdown</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">—</td></tr>
+                                <tr><td>Nov 29, 2026</td><td>Battlin Open Season 1 - Track 2</td><td>B-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">10th</span></td><td class="align-right">$258</td></tr>
+                                <tr><td>Nov 1, 2026</td><td>BGMI International Cup (BMIC) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">5th</span></td><td class="align-right">$6,585</td></tr>
+                                <tr><td>Oct 18, 2026</td><td>BGMI Showdown (BMSD) 2026</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$4,739</td></tr>
+                                <tr><td>Sep 6, 2026</td><td>BGMI Masters Series (BGMS) Season 5</td><td>A-Tier</td><td>Team Outrage</td><td class="align-right"><span class="rank-pill">14th</span></td><td class="align-right">$1,270</td></tr>
+                                <tr><td>Jun 21, 2026</td><td>BGMI Pro Series (BMPS) 2026</td><td>A-Tier</td><td>Divine Gaming</td><td class="align-right"><span class="rank-pill runner">2nd</span></td><td class="align-right">$63,606</td></tr>
+                                <tr><td>Mar 29, 2026</td><td>BGMI Series (BGIS) 2026</td><td>A-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill">6th</span></td><td class="align-right">$16,881</td></tr>
+                                <tr><td>Jan 12, 2026</td><td>Blizzard Battlegrounds</td><td>C-Tier</td><td>K9 Esports</td><td class="align-right"><span class="rank-pill champ">1st</span></td><td class="align-right">$2,216</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -2029,9 +1589,7 @@
 
         </section>
 
-        <!-- =========================
-             SITE FOOTER
-        ========================== -->
+        <!-- SITE FOOTER -->
         <footer class="site-footer">
             <div class="footer-logo-area">
                 <img src="logo.png" alt="Logo" class="footer-logo">
