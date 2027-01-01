@@ -13,14 +13,14 @@
 
         html, body {
             width: 100%;
-            height: 100%;
+            min-height: 100%;
             overflow-x: hidden;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #121212;
-            color: white;
+            font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+            background-color: #09090d;
+            color: #ffffff;
             line-height: 1.6;
         }
 
@@ -32,80 +32,189 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            background-attachment: fixed;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 20px;
+            padding: 48px 20px;
+            filter: contrast(1.06) saturate(1.12);
         }
 
         @media (max-width: 768px) {
             .about-page {
                 background-image: url("background-mobile.png");
+                background-attachment: scroll;
+                padding: 32px 14px;
             }
         }
 
+        /* HDR-style vignette + ambient glow overlay */
         .overlay {
-            position: absolute;
+            position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.65);
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 196, 0, 0.14), transparent 42%),
+                radial-gradient(circle at 80% 80%, rgba(255, 69, 0, 0.16), transparent 45%),
+                linear-gradient(180deg, rgba(5, 5, 10, 0.58) 0%, rgba(8, 8, 14, 0.80) 100%);
             z-index: 1;
+            pointer-events: none;
         }
 
         .content-container {
             position: relative;
             z-index: 2;
-            max-width: 750px;
-            background: rgba(255, 255, 255, 0.10);
-            backdrop-filter: blur(24px) saturate(150%);
-            -webkit-backdrop-filter: blur(24px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.20);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+            width: 100%;
+            max-width: 860px;
+            background: rgba(14, 14, 22, 0.62);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 42px 36px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
             text-align: center;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffdf7e;
+            background: rgba(255, 200, 50, 0.12);
+            border: 1px solid rgba(255, 210, 80, 0.35);
+            margin-bottom: 12px;
         }
 
         h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-            color: #ffffff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ffffff 0%, #ffe89e 50%, #ff8b5c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 28px rgba(255, 190, 60, 0.25);
         }
 
         .tagline {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             color: #ffdf7e;
-            margin-bottom: 24px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-        }
-
-        p {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.85);
             margin-bottom: 20px;
+            text-shadow: 0 0 14px rgba(255, 200, 60, 0.45);
         }
 
-        .services-box {
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 24px;
-            text-align: left;
-        }
-
-        .services-box h3 {
+        .intro {
             font-size: 15px;
-            margin-bottom: 12px;
-            color: #ffffff;
-            text-align: center;
-            letter-spacing: 0.5px;
+            color: rgba(240, 240, 248, 0.88);
+            max-width: 680px;
+            margin: 0 auto 26px;
         }
 
-        .services-list {
+        /* Interactive Division Tabs */
+        .tabs {
+            display: inline-flex;
+            gap: 8px;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            color: #0d0d12;
+            background: linear-gradient(90deg, #ffdf7e, #ff9947);
+            box-shadow: 0 0 18px rgba(255, 175, 65, 0.45);
+        }
+
+        /* Shared Section Card */
+        .roster-section {
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            text-align: left;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .roster-section.hidden {
+            display: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .section-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+
+        .division-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* 1. BGMI Roster — Glowing Pill Layout */
+        .bgmi-box {
+            background: linear-gradient(145deg, rgba(255, 200, 60, 0.08), rgba(0, 0, 0, 0.35));
+            border: 1px solid rgba(255, 210, 90, 0.28);
+            box-shadow: 0 0 24px rgba(255, 195, 50, 0.08);
+        }
+
+        .bgmi-tag {
+            color: #ffdf7e;
+            background: rgba(255, 205, 65, 0.15);
+            border: 1px solid rgba(255, 210, 90, 0.35);
+        }
+
+        .bgmi-list {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -113,38 +222,148 @@
             list-style: none;
         }
 
-        .services-list li {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 14px;
-            border-radius: 20px;
+        .bgmi-list li {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 223, 126, 0.28);
+            padding: 9px 16px;
+            border-radius: 999px;
             font-size: 13px;
-            font-weight: 500;
-            color: white;
+            font-weight: 600;
+            color: #fff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        .features {
-            font-size: 14px;
+        .bgmi-list li span {
+            color: #ffdf7e;
+            font-weight: 500;
+        }
+
+        .bgmi-list li:hover {
+            transform: translateY(-2px);
+            border-color: #ffdf7e;
+            box-shadow: 0 0 16px rgba(255, 215, 100, 0.35);
+        }
+
+        /* 2. Free Fire Lineup — HDR Card Grid Layout */
+        .ff-box {
+            background: linear-gradient(145deg, rgba(255, 78, 30, 0.11), rgba(0, 0, 0, 0.42));
+            border: 1px solid rgba(255, 105, 55, 0.34);
+            box-shadow: 0 0 28px rgba(255, 80, 30, 0.12);
+        }
+
+        .ff-tag {
+            color: #ff9c75;
+            background: rgba(255, 90, 40, 0.18);
+            border: 1px solid rgba(255, 110, 60, 0.40);
+        }
+
+        .ff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .player-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 130, 80, 0.22);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .player-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #ff5e3a, #ffbe3b);
+        }
+
+        .player-card:hover {
+            transform: translateY(-3px);
+            border-color: #ff8555;
+            box-shadow: 0 8px 24px rgba(255, 85, 35, 0.28);
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        .player-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(255, 90, 40, 0.35), rgba(255, 190, 60, 0.2));
+            border: 1px solid rgba(255, 140, 90, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffd1a6;
+            flex-shrink: 0;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .player-role {
+            font-size: 12px;
             font-weight: 600;
-            color: rgba(255, 255, 255, 0.95);
-            margin-bottom: 24px;
+            color: #ffaa80;
+            margin-top: 2px;
+        }
+
+        /* Features & Button */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.92);
+            margin: 26px 0;
         }
 
         .back-btn {
             display: inline-block;
-            padding: 10px 24px;
-            background: white;
-            color: black;
+            padding: 12px 28px;
+            background: linear-gradient(90deg, #ffffff, #ffe8a6);
+            color: #0b0b10;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             border-radius: 999px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.30);
-            transition: transform 0.2s ease, background 0.2s ease;
+            box-shadow: 0 6px 22px rgba(255, 210, 100, 0.30);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .back-btn:hover {
             transform: scale(1.05);
-            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 28px rgba(255, 200, 80, 0.50);
+        }
+
+        @media (max-width: 520px) {
+            .content-container {
+                padding: 28px 18px;
+            }
+            .ff-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -154,27 +373,119 @@
         <div class="overlay"></div>
 
         <div class="content-container">
+            <div class="brand-badge">Multi-Game Esports Org</div>
             <h1>About Outrage Esport</h1>
             <div class="tagline">🔥 DOMINATE THE BATTLEGROUND 🔥</div>
-            
-            <p>Welcome to Outrage Esport! We are a fierce and competitive Battlegrounds Mobile India (BGMI) esports team driven by passion, precision, and an unyielding hunger for victory. Our roster is built with raw talent and sharp tactical minds, ready to conquer every lobby we step into.</p>
-            
-            <div class="services-box">
-                <h3>Our Roster & Staff</h3>
-                <ul class="services-list">
-                    <li>Omega (IGL)</li>
-                    <li>Ninjaboi (Assaultaur)</li>
-                    <li>Knight (Assaultaur)</li>
-                    <li>Slug (Filter Assaultaur)</li>
-                    <li>Amit Bhai (Coach)</li>
-                </ul>
+
+            <p class="intro">
+                Welcome to Outrage Esport! Driven by passion, precision, and an unyielding hunger for victory,
+                we now compete across both <strong>BGMI</strong> and <strong>Free Fire</strong>. Our rosters
+                combine raw mechanical talent with sharp tactical minds to conquer every lobby we step into.
+            </p>
+
+            <!-- Filter Tabs -->
+            <div class="tabs" role="tablist" aria-label="Roster divisions">
+                <button class="tab-btn active" data-target="all">All Teams</button>
+                <button class="tab-btn" data-target="bgmi">BGMI Roster</button>
+                <button class="tab-btn" data-target="ff">Free Fire Lineup</button>
             </div>
 
-            <p class="features">⚡ Sharp Strategy | Aggressive Push | 🏆 Championship Mentality</p>
-            
+            <!-- BGMI Roster (Pill Style) -->
+            <section class="roster-section bgmi-box" id="bgmi-section">
+                <div class="section-header">
+                    <h3>🎮 BGMI Roster &amp; Staff</h3>
+                    <span class="division-tag bgmi-tag">Core Division</span>
+                </div>
+                <ul class="bgmi-list">
+                    <li>Omega <span>(IGL)</span></li>
+                    <li>Ninjaboi <span>(Assaulter)</span></li>
+                    <li>Knight <span>(Assaulter)</span></li>
+                    <li>Slug <span>(Filter Assaulter)</span></li>
+                    <li>Amit Bhai <span>(Coach)</span></li>
+                </ul>
+            </section>
+
+            <!-- Free Fire Lineup (HDR Card Grid Style) -->
+            <section class="roster-section ff-box" id="ff-section">
+                <div class="section-header">
+                    <h3>🔥 Free Fire Lineup</h3>
+                    <span class="division-tag ff-tag">New Acquisition</span>
+                </div>
+                <div class="ff-grid">
+                    <div class="player-card">
+                        <div class="player-num">01</div>
+                        <div class="player-info">
+                            <span class="player-name">Daafiq Khan</span>
+                            <span class="player-role">⚔️ Primary Rusher</span>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-num">02</div>
+                        <div class="player-info">
+                            <span class="player-name">Krish Bisht</span>
+                            <span class="player-role">⚡ Secondary Rusher</span>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-num">03</div>
+                        <div class="player-info">
+                            <span class="player-name">Ziyan Ullah</span>
+                            <span class="player-role">🎯 Sniper</span>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-num">04</div>
+                        <div class="player-info">
+                            <span class="player-name">Sidak Saini</span>
+                            <span class="player-role">💣 Bomber / Grenadier</span>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-num">05</div>
+                        <div class="player-info">
+                            <span class="player-name">Ujjwal</span>
+                            <span class="player-role">🛡️ Substitute / Support</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="features">
+                <span>⚡ Sharp Strategy</span>
+                <span>•</span>
+                <span>🔥 Aggressive Push</span>
+                <span>•</span>
+                <span>🏆 Championship Mentality</span>
+            </div>
+
             <a href="index.html" class="back-btn">Back to Home</a>
         </div>
     </main>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const bgmiSection = document.getElementById('bgmi-section');
+        const ffSection = document.getElementById('ff-section');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const target = btn.getAttribute('data-target');
+                if (target === 'all') {
+                    bgmiSection.classList.remove('hidden');
+                    ffSection.classList.remove('hidden');
+                } else if (target === 'bgmi') {
+                    bgmiSection.classList.remove('hidden');
+                    ffSection.classList.add('hidden');
+                } else {
+                    bgmiSection.classList.add('hidden');
+                    ffSection.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
